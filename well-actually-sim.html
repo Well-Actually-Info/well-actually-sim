@@ -2,20 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>well, actually. — Interactive Simulation (Field Notes &amp; Darkroom)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>well, actually. — Mô phỏng đầy đủ (Field Notes &amp; Darkroom)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Jost:wght@500&family=Xanh+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Jost:wght@500;600&amp;family=Xanh+Mono&amp;display=swap" rel="stylesheet" />
   <style>
-    /* Fixed Well Actually Tokens: Field Notes (Light) & Darkroom (Dark) */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { min-height: 100%; }
-
-    .wa-root {
+    :root {
       --paper: #F3EEE3;
       --card: #FBF8F1;
-      --raised: #FBF8F1;
+      --raised: #EFE8DA;
       --ink: #2A2520;
       --muted: #524A40;
       --line: #CFC5B1;
@@ -26,765 +22,668 @@
       --wash: #E3E7D8;
       --cam: #A9472A;
       --camInk: #FBF8F1;
-      --amber: #F6E7C8;
-      --amberInk: #7A5214;
       --mProt: #3E4A30;
       --mCarb: #8C6420;
       --mFat: #C4673F;
+      --amber: #F6E7C8;
+      --amberInk: #7A5214;
       --danger: #7E2B1C;
       --dangerInk: #FBF8F1;
-      --film: #D9D0BC;
-      --filmInk: #6B6258;
-      --shadow: 0 1px 2px rgba(42, 37, 32, 0.06);
-
-      font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 17px;
-      line-height: 1.55;
-      min-height: 100vh;
-      transition: background 0.2s ease, color 0.2s ease;
+      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Xanh Mono', ui-monospace, monospace;
+      --font-brand: 'Jost', 'Be Vietnam Pro', sans-serif;
     }
-
-    .wa-root[data-theme="dark"] {
+    [data-theme="dark"] {
       --paper: #141210;
       --card: #1E1B17;
       --raised: #2A2621;
       --ink: #EFE8DA;
       --muted: #C2B8A8;
-      --line: #3A352E;
-      --track: #3A352E;
+      --line: #3A342D;
+      --track: #302B24;
       --olive: #A9B78F;
       --oliveInk: #141210;
-      --sage: #A9B78F;
-      --wash: #2A2621;
+      --sage: #6F7F5C;
+      --wash: #2B2F22;
       --cam: #E2A93B;
       --camInk: #141210;
-      --amber: #3A2E18;
-      --amberInk: #E8C98A;
       --mProt: #C9D3B3;
       --mCarb: #E2A93B;
       --mFat: #C46A40;
+      --amber: #342914;
+      --amberInk: #E2A93B;
       --danger: #C46A40;
       --dangerInk: #141210;
-      --film: #2A2621;
-      --filmInk: #A89F91;
-      --shadow: none;
     }
-
-    button, a, [role="button"] {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: 0;
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
     }
-    button:not(:disabled):active { opacity: 0.72; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    input, textarea { font: inherit; color: inherit; }
-
-    .mono { font-family: 'Xanh Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .jost { font-family: 'Jost', 'Be Vietnam Pro', system-ui, sans-serif; font-weight: 500; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+    input, select, textarea { font: inherit; color: inherit; }
     .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
     .lab {
-      font-family: 'Xanh Mono', ui-monospace, monospace;
+      font-family: var(--font-mono);
       font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
+      font-weight: 600;
     }
-
-    /* Wordmark: Jost 500 with accent comma & period */
-    .wordmark { font-family: 'Jost', 'Be Vietnam Pro', sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.01em; color: var(--ink); }
+    .wordmark {
+      font-family: var(--font-brand);
+      font-weight: 500;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1;
+    }
     .wordmark .dot { color: var(--cam); }
 
-    /* Top Simulation Control Strip */
+    /* Top Simulation Bar */
     .sim-bar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: var(--card);
-      border-bottom: 1px solid var(--line);
-      padding: 8px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: var(--shadow);
+      position: sticky; top: 0; z-index: 40;
+      background: var(--card); border-bottom: 1px solid var(--line);
+      padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 8px;
+      align-items: center; justify-content: space-between;
     }
-    .sim-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sim-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sim-tag {
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--wash);
-      border: 1px solid var(--line);
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--olive);
+      font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+      background: var(--wash); color: var(--olive); border: 1px solid var(--line);
+      font-weight: 600;
     }
-    .sim-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sim-ctrl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .btog {
-      display: inline-flex;
-      gap: 4px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 4px;
-      background: var(--paper);
+      display: inline-flex; padding: 4px; border-radius: 999px;
+      background: var(--raised); border: 1px solid var(--line); gap: 4px;
+      flex-wrap: wrap;
     }
     .btog button {
-      min-height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--muted);
+      min-height: 44px; padding: 0 12px; border-radius: 999px;
+      font-size: 15px; font-weight: 500; color: var(--muted);
     }
-    .btog button.active {
-      background: var(--olive);
-      color: var(--oliveInk);
-      font-weight: 600;
-    }
+    .btog button.on { background: var(--olive); color: var(--oliveInk); }
 
     /* Layout Shell */
-    .wa-root { overflow-x: hidden; }
-    .app-shell { min-height: calc(100vh - 56px); padding-bottom: 92px; overflow-x: hidden; max-width: 100vw; }
+    .app-shell { min-height: calc(100vh - 64px); }
     .sidebar { display: none; }
-    .main-wrap { max-width: 448px; margin: 0 auto; padding: 12px 16px 24px; width: 100%; overflow-x: hidden; }
-    .dash-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .dash-grid > * { min-width: 0; }
+    .main-wrap { max-width: 1080px; margin: 0 auto; padding: 16px 16px 96px; }
+    .mob-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; gap: 12px; }
     .desk-head { display: none; }
-    .mob-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding-top: 8px; }
-
-    @media (min-width: 1024px) {
-      .app-shell { padding-left: 252px; padding-bottom: 40px; }
-      .sidebar {
-        position: fixed;
-        top: 54px;
-        bottom: 0;
-        left: 0;
-        width: 252px;
-        background: var(--card);
-        border-right: 1px solid var(--line);
-        padding: 24px 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        z-index: 40;
-      }
-      .tabs-bar { display: none !important; }
-      .main-wrap { max-width: 1080px; padding: 24px 32px 40px; }
-      .dash-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-      .mob-head { display: none !important; }
-      .desk-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-    }
-
-    /* Mobile Bottom Tab Bar */
+    .dash-grid { display: grid; gap: 16px; }
     .tabs-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      background: var(--card);
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding: 8px 4px 12px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      background: var(--card); border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 4px 4px 8px;
     }
     .tab-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      min-width: 58px;
-      min-height: 44px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      border-radius: 8px;
-      padding: 4px;
+      min-height: 48px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px;
+      color: var(--muted); font-size: 11px; font-weight: 600;
     }
-    .tab-btn[aria-current="page"] { color: var(--olive); font-weight: 600; }
+    .tab-btn[aria-current="page"] { color: var(--olive); }
 
-    /* Kit */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      color: var(--ink);
+    @media (min-width: 1024px) {
+      .app-shell.with-side { display: grid; grid-template-columns: 248px minmax(0, 1fr); }
+      .sidebar {
+        display: flex; flex-direction: column; gap: 8px;
+        background: var(--card); border-right: 1px solid var(--line);
+        padding: 24px 16px; position: sticky; top: 64px; height: calc(100vh - 64px);
+        overflow-y: auto;
+      }
+      .main-wrap { padding: 24px 32px 64px; width: 100%; }
+      .mob-head { display: none; }
+      .desk-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; gap: 16px; }
+      .dash-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+      .tabs-bar { display: none; }
     }
-    .sep { border-top: 1px solid var(--line); }
+
+    /* Cards, Buttons, Chips */
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    }
     .dash { border-top: 1px dashed var(--line); }
     .btn {
-      min-height: 44px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 17px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 0 20px;
-      white-space: nowrap;
+      min-height: 44px; padding: 0 16px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 17px; font-weight: 600;
     }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-cam { background: var(--cam); color: var(--camInk); }
     .btn-ol { background: var(--olive); color: var(--oliveInk); }
-    .btn-gh { background: transparent; color: var(--olive); border: 1px solid var(--olive); }
+    .btn-gh { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
     .btn-danger { background: var(--danger); color: var(--dangerInk); }
     .ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-      flex: none;
+      min-width: 44px; min-height: 44px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--line);
+      display: inline-flex; align-items: center; justify-content: center;
     }
-    .chip {
-      min-height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      font-size: 15px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-    }
-    .chip-on { background: var(--wash); border-color: var(--sage); color: var(--olive); font-weight: 600; }
     .chiprow {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      max-width: 100%;
-      margin: 8px 0 0;
-      padding: 4px 0;
-      scrollbar-width: none;
+      display: flex; gap: 8px; overflow-x: auto; padding: 4px 0;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch; max-width: 100%;
     }
-    .chiprow::-webkit-scrollbar { height: 0; }
+    .chiprow::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--line);
+      font-size: 15px; font-weight: 500; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .chip.chip-on { background: var(--wash); border-color: var(--olive); color: var(--olive); font-weight: 600; }
 
-    /* Diagonal-stripe paper placeholder */
-    .ph {
-      background: var(--film);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 16px;
-      overflow: hidden;
-      color: var(--filmInk);
-      border: 1px solid var(--line);
-      position: relative;
+    .grid-2 { display: grid; gap: 12px; }
+    @media (min-width: 680px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .field {
+      width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
     }
-    .ph::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      opacity: 0.5;
-      background: repeating-linear-gradient(135deg, transparent 0 9px, rgba(107, 98, 88, 0.08) 9px 10px);
-    }
-
-    .bar-track { height: 8px; border-radius: 4px; background: var(--track); width: 100%; overflow: hidden; }
-    .bar-fill { height: 8px; border-radius: 4px; transition: width 0.3s ease; }
 
     .src-tag {
-      font-family: 'Xanh Mono', ui-monospace, monospace;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: 999px;
-      display: inline-block;
+      font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em;
+      text-transform: uppercase; padding: 4px 8px; border-radius: 4px;
+      display: inline-block; font-weight: 600;
     }
-    .src-anh { background: var(--wash); color: var(--olive); border: 1px solid var(--line); }
-    .src-bang { background: var(--wash); color: var(--muted); }
-    .src-uoc { background: var(--amber); color: var(--amberInk); }
+    .src-bang { background: var(--wash); color: var(--olive); }
+    .src-anh { background: var(--raised); color: var(--muted); }
     .src-sua { background: var(--olive); color: var(--oliveInk); }
+    .src-uoc { background: var(--amber); color: var(--amberInk); }
 
-    /* Sheet / Modal */
+    .amber-box {
+      padding: 12px; border-radius: 12px; background: var(--amber); border: 1px solid var(--amberInk);
+    }
+    .danger-box {
+      padding: 16px; border-radius: 12px; border: 1px solid var(--danger); background: var(--card);
+    }
+    .ph {
+      background: var(--raised); border: 1px dashed var(--line); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); text-align: center;
+    }
+    .bar-track { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    .switch-pill {
+      position: relative; width: 48px; height: 28px; border-radius: 999px;
+      background: var(--track); border: 1px solid var(--line); flex: none;
+    }
+    .switch-pill::after {
+      content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+      border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+      transition: transform 0.2s ease;
+    }
+    .switch-pill.on { background: var(--olive); border-color: var(--olive); }
+    .switch-pill.on::after { transform: translateX(20px); background: var(--oliveInk); border-color: var(--oliveInk); }
+
     .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(20, 18, 16, 0.45);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px;
+      position: fixed; inset: 0; z-index: 50; background: rgba(20, 18, 16, 0.55);
+      display: flex; align-items: flex-end; justify-content: center; padding: 12px;
     }
     @media (min-width: 640px) { .sheet-backdrop { align-items: center; } }
     .sheet-panel {
-      width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 12px 32px rgba(20, 18, 16, 0.25);
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; padding: 16px;
     }
-
-    /* Toast */
     .toast-bar {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 90;
-      background: var(--ink);
-      color: var(--paper);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      max-width: calc(100vw - 24px);
-      width: max-content;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%);
+      z-index: 60; background: var(--ink); color: var(--paper);
+      padding: 8px 16px; border-radius: 16px; display: none; align-items: center; gap: 12px;
+      font-size: 15px; max-width: calc(100vw - 32px); width: max-content;
     }
     @media (min-width: 1024px) { .toast-bar { bottom: 24px; } }
-    .toast-bar button { text-decoration: underline; font-weight: 600; color: var(--paper); min-height: 32px; }
+    .toast-bar.show { display: flex; }
 
-    .switch-pill {
-      width: 44px;
-      height: 24px;
-      border-radius: 999px;
-      background: var(--track);
-      border: 1px solid var(--line);
-      position: relative;
-      flex: none;
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .cal-cell {
+      min-height: 44px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--paper); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px; font-size: 13px;
     }
-    .switch-pill.on { background: var(--olive); border-color: var(--olive); }
-    .switch-pill::after {
-      content: '';
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      background: var(--card);
-      transition: left 0.2s;
-    }
-    .switch-pill.on::after { left: 22px; }
-
-    .danger-box {
-      border-radius: 16px;
-      padding: 12px 16px;
-      border: 1px solid var(--danger);
-      background: var(--card);
-    }
-    .amber-box {
-      border-radius: 16px;
-      padding: 12px 16px;
-      background: var(--amber);
-      color: var(--amberInk);
-    }
+    .cal-cell.within { background: var(--wash); border-color: var(--olive); color: var(--olive); }
+    .cal-cell.over { background: var(--amber); border-color: var(--amberInk); color: var(--amberInk); }
   </style>
 </head>
 <body>
-  <div id="root" class="wa-root" data-theme="light">
-    <!-- Top Simulation Switcher -->
-    <div class="sim-bar">
-      <div class="sim-meta">
-        <span class="wordmark">well<span class="dot">,</span> actually<span class="dot">.</span></span>
-        <span class="sim-tag mono">FIELD NOTES · NÓI CÓ SÁCH, MÁCH CÓ CHỨNG</span>
-      </div>
-      <div class="sim-controls">
-        <div class="btog" role="tablist" aria-label="Vai trò và giao diện">
-          <button id="role-user" class="active" onclick="setRole('user')">Người dùng</button>
-          <button id="role-pro" onclick="setRole('pro')">Chuyên gia</button>
-        </div>
-        <button id="theme-toggle" class="chip" onclick="toggleTheme()">Phòng tối</button>
-      </div>
+  <header class="sim-bar">
+    <div class="sim-left">
+      <span class="wordmark">well<span class="dot">,</span> actually<span class="dot">.</span></span>
+      <span class="sim-tag" id="theme-tag">Field Notes · Nói có sách, mách có chứng</span>
     </div>
+    <div class="sim-ctrl">
+      <div class="btog" role="group" aria-label="Chuyển vai trò">
+        <button id="role-user" class="on" onclick="setRole('user')">Người dùng</button>
+        <button id="role-pro" onclick="setRole('pro')">Chuyên gia</button>
+        <button id="role-pt" onclick="setRole('pt')">HLV (PT)</button>
+      </div>
+      <button class="chip" id="theme-btn" onclick="toggleTheme()">Phòng tối</button>
+    </div>
+  </header>
 
-    <!-- Main Container -->
-    <div id="app" class="app-shell"></div>
-
-    <!-- Overlays -->
-    <div id="modal-root"></div>
-    <div id="toast-root"></div>
+  <div id="app" class="app-shell with-side"></div>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast-bar" role="status">
+    <span id="toast-msg"></span>
+    <button id="toast-undo" style="display:none;color:var(--cam);font-weight:600;min-height:36px">Hoàn tác</button>
   </div>
 
   <script>
-    /* ======================== CANONICAL SAMPLE DATA (100% TIE-OUT) ======================== */
-    const GOAL = { kcal: 1850, prot: 90, carb: 230, fat: 60, na: 2000, fe: 11 };
+    /* ========= SVG Icons ========= */
+    const I = {
+      today: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>',
+      hist: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+      plus: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+      sum: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg>',
+      me: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
+      cam: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/></svg>',
+      mic: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>',
+      q: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.8c0 1.6-2.3 2-2.3 3.2"/><circle cx="12" cy="17.2" r="0.8" fill="currentColor"/></svg>',
+      bowl: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1 .8-1.5.8-2.5M14 7c0-1 .8-1.5.8-2.5"/></svg>'
+    };
 
-    const RAW_MEALS = [
-      {
-        id: 'm1',
-        slot: 'BỮA SÁNG',
-        time: '07:30',
-        name: 'Phở bò',
-        items: [
-          { name: 'Bánh phở tươi', grams: 200, kcal: 286, prot: 6.4, carb: 64.0, fat: 0.4, na: 120, fe: 0.8, src: 'bang', ref: '1 bát phở vừa ≈ 200 g', formula: null, calcium: 'CHƯA ĐỦ DỮ LIỆU' },
-          { name: 'Thịt bò thăn', grams: 80, kcal: 114, prot: 16.8, carb: 0.0, fat: 4.8, na: 48, fe: 2.1, src: 'anh', ref: 'thịt trong tô ≈ 70–90 g', formula: null, calcium: '10 mg' },
-          { name: 'Nước dùng phở (½ tô)', grams: 200, kcal: 42, prot: 0.6, carb: 0.4, fat: 4.4, na: 1010, fe: 0.2, src: 'uoc', ref: 'uống ½ tô ≈ 200 g', formula: null, calcium: 'CHƯA ĐỦ DỮ LIỆU' },
-          { name: 'Hành lá, rau thơm', grams: 20, kcal: 8, prot: 0.2, carb: 0.6, fat: 0.4, na: 2, fe: 0.1, src: 'bang', ref: '1 nhúm ≈ 20 g', formula: null, calcium: '8 mg' }
-        ]
-      },
-      {
-        id: 'm2',
-        slot: 'BỮA TRƯA',
-        time: '12:15',
-        name: 'Cơm tấm sườn',
-        items: [
-          { name: 'Cơm trắng', grams: 220, kcal: 302, prot: 6.0, carb: 68.8, fat: 0.5, na: 6, fe: 0.4, src: 'anh', ref: '1 đĩa vừa ≈ 220 g', formula: '220 G CƠM CHÍN ÷ 2,5 = 88 G GẠO KHÔ', calcium: '12 mg' },
-          { name: 'Sườn nướng', grams: 120, kcal: 321, prot: 24.1, carb: 11.4, fat: 19.9, na: 720, fe: 1.1, src: 'anh', ref: '1 miếng vừa ≈ 110–130 g', formula: '120 G NƯỚNG ÷ 0,75 = 160 G THỊT SỐNG', calcium: 'CHƯA ĐỦ DỮ LIỆU' },
-          { name: 'Trứng ốp la', grams: 50, kcal: 95, prot: 6.8, carb: 0.6, fat: 7.2, na: 72, fe: 0.5, src: 'bang', ref: '1 quả ≈ 50 g', formula: null, calcium: '27 mg' },
-          { name: 'Mỡ hành', grams: 10, kcal: 52, prot: 0.1, carb: 0.6, fat: 5.4, na: 12, fe: 0.0, src: 'uoc', ref: '1 thìa cà phê ≈ 10 g', formula: null, calcium: 'CHƯA ĐỦ DỮ LIỆU' },
-          { name: 'Nước mắm pha (30 g)', grams: 30, kcal: 12, prot: 0.8, carb: 2.2, fat: 0.0, na: 730, fe: 0.0, src: 'uoc', ref: '2 thìa canh ≈ 30 g', formula: null, calcium: 'CHƯA ĐỦ DỮ LIỆU' },
-          { name: 'Dưa leo, cà chua', grams: 40, kcal: 8, prot: 0.2, carb: 1.4, fat: 0.0, na: 10, fe: 0.1, src: 'anh', ref: 'vài lát ≈ 40 g', formula: null, calcium: '6 mg' }
-        ]
-      }
-    ];
-    const INITIAL_MEALS = RAW_MEALS.map((m) => ({
-      ...m,
-      kcal: m.items.reduce((s, it) => s + it.kcal, 0),
-      prot: Math.round(m.items.reduce((s, it) => s + it.prot, 0)),
-      carb: Math.round(m.items.reduce((s, it) => s + it.carb, 0)),
-      fat: Math.round(m.items.reduce((s, it) => s + it.fat, 0)),
-      na: m.items.reduce((s, it) => s + it.na, 0),
-      fe: +m.items.reduce((s, it) => s + (it.fe || 0), 0).toFixed(1)
-    }));
+    /* ========= Curated Data (VN FCT 2007 · Henry 2005 × FAO PAL) ========= */
+    const PAL_MAP = { sedentary: 1.40, light: 1.55, moderate: 1.75, active: 1.95, very_active: 2.20 };
+    const ACT_LABEL = { sedentary: 'Ít vận động (1,40)', light: 'Nhẹ nhàng (1,55)', moderate: 'Vừa phải (1,75)', active: 'Năng động (1,95)', very_active: 'Rất năng động (2,20)' };
+    const SLOTS = ['BỮA SÁNG', 'BỮA TRƯA', 'BỮA TỐI', 'BỮA PHỤ'];
+
+    const FOOD_TABLES = {
+      vn: 'BẢNG TPVN 2007 · VIỆN DINH DƯỠNG',
+      uk: 'UK COFID · BẢNG DINH DƯỠNG ANH',
+      usda: 'USDA FOODDATA CENTRAL (MỸ)'
+    };
 
     const LUNCH_PARTS_PRESET = [
-      { name: 'Cơm trắng', baseGrams: 200, kcal: 275, prot: 5.4, carb: 62.6, fat: 0.4, na: 6, src: 'anh', ref: '1 chén đầy ≈ 200 g', formula: '200 G CƠM CHÍN ÷ 2,5 = 80 G GẠO KHÔ', calcium: '12 mg' },
-      { name: 'Sườn nướng', baseGrams: 120, kcal: 360, prot: 24.8, carb: 3.2, fat: 27.6, na: 720, src: 'anh', ref: '1 miếng vừa ≈ 110–130 g', formula: '120 G NƯỚNG ÷ 0,75 = 160 G THỊT SỐNG', calcium: 'CHƯA ĐỦ DỮ LIỆU' },
-      { name: 'Trứng ốp la', baseGrams: 50, kcal: 95, prot: 6.8, carb: 0.6, fat: 7.2, na: 72, src: 'bang', ref: '1 quả ≈ 50 g', formula: null, calcium: '27 mg' },
-      { name: 'Mỡ hành', baseGrams: 10, kcal: 52, prot: 0.1, carb: 0.6, fat: 5.4, na: 12, src: 'uoc', ref: '1 thìa cà phê ≈ 10 g', formula: null, calcium: 'CHƯA ĐỦ DỮ LIỆU' },
-      { name: 'Dưa leo, cà chua', baseGrams: 40, kcal: 8, prot: 0.9, carb: 1.0, fat: 0.0, na: 10, src: 'anh', ref: 'vài lát ≈ 40 g', formula: null, calcium: '6 mg' }
+      { id: 'com', name: 'Cơm trắng', baseGrams: 200, kcal: 276, prot: 5.4, carb: 62.6, fat: 0.4, na: 8, src: 'bang', ref: '1 chén đầy ≈ 200 g', rawConv: 2.2, rawFrom: 'gạo tẻ sống', calcium: '12 mg', iron: '0,8 mg', fiber: '0,6 g' },
+      { id: 'suon', name: 'Sườn cốt lết nướng', baseGrams: 120, kcal: 264, prot: 23.4, carb: 3.1, fat: 17.5, na: 480, src: 'sua', ref: '1 miếng vừa ≈ 120 g', rawConv: 1.25, rawFrom: 'thịt thăn lợn sống', calcium: '14 mg', iron: '1,6 mg', fiber: '0 g' },
+      { id: 'trung', name: 'Trứng ốp la', baseGrams: 55, kcal: 89, prot: 6.8, carb: 0.6, fat: 6.4, na: 140, src: 'anh', ref: '1 quả ≈ 55 g', rawConv: null, calcium: '28 mg', iron: '1,2 mg', fiber: '0 g' },
+      { id: 'do_chua', name: 'Đồ chua củ cải cà rốt', baseGrams: 40, kcal: 14, prot: 0.3, carb: 3.1, fat: 0.0, na: 110, src: 'bang', ref: '1 gắp nhỏ ≈ 40 g', rawConv: null, calcium: '10 mg', iron: '0,2 mg', fiber: '0,9 g' },
+      { id: 'mo_hanh', name: 'Mỡ hành & dầu ăn', baseGrams: 15, kcal: 68, prot: 0.1, carb: 0.4, fat: 7.4, na: 20, src: 'anh', ref: '1 muỗng canh ≈ 15 g', rawConv: null, calcium: 'CHƯA ĐỦ DỮ LIỆU', iron: 'CHƯA ĐỦ DỮ LIỆU', fiber: '0 g' }
     ];
 
     const SAUCE_CHOICE = {
-      label: 'Nước mắm pha',
-      grams: 30,
+      label: 'Nước mắm pha', grams: 30,
       opts: [
-        { name: 'Nước mắm cá', kcal: 12, prot: 0.8, carb: 2.2, fat: 0.0, na: 730 },
-        { name: 'Dùng ước tính', kcal: 0, prot: 0.0, carb: 0.0, fat: 0.0, na: 0 }
+        { name: 'Nước mắm cá + đường', kcal: 12, prot: 1.2, carb: 1.8, fat: 0, na: 680 },
+        { name: 'Dùng ước tính', kcal: 0, prot: 0, carb: 0, fat: 0, na: 250 }
       ]
     };
 
-    const NUTS = {
-      prot: { label: 'Đạm', unit: 'g', goal: 90, week: [58, 64, 62, 71, 66, 74, 62], hi: false, note: 'Đủ giúp giữ cơ bắp khi ăn thâm hụt calo.' },
-      carb: { label: 'Tinh bột', unit: 'g', goal: 230, week: [196, 212, 188, 241, 205, 228, 214], hi: false, note: 'Nguồn năng lượng chính từ cơm, bánh phở.' },
-      fat:  { label: 'Chất béo', unit: 'g', goal: 60, week: [47, 52, 44, 61, 55, 58, 49], hi: false, note: 'Giữ cân bằng nội tiết và hấp thu vitamin.' },
-      na:   { label: 'Natri', unit: 'mg', goal: 2000, week: [2410, 2880, 3050, 2640, 3310, 2790, 2730], hi: true, note: 'Ngưỡng khuyến nghị WHO: 2.000 mg/ngày (cả tuần đang cao).' },
-      fe:   { label: 'Sắt', unit: 'mg', goal: 11, week: [8.1, 9.4, 10.2, 7.6, 11.3, 9.8, 5.3], hi: false, note: 'Một số món trong Bảng TPVN 2007 thiếu dữ liệu sắt sẽ hiện CHƯA ĐỦ DỮ LIỆU.' }
-    };
-    const DAYS7 = ['T5', 'T6', 'T7', 'CN', 'T2', 'T3', 'T4'];
-
-    const PRO_CLIENTS = [
-      {
-        id: 'c1',
-        name: 'Trần Minh Anh',
-        note: 'Tiểu đường type 2 · dị ứng hải sản',
-        allergy: 'hải sản',
-        days: 6,
-        avgKcal: 1540,
-        lastNa: 2730,
-        menu: [
-          { id: 'p1', slot: 'Sáng', dish: 'Cháo yến mạch, trứng luộc', kcal: 380, p: 18, c: 52, f: 11, al: 'trứng' },
-          { id: 'p2', slot: 'Trưa', dish: 'Cơm gạo lứt, cá hấp, rau luộc', kcal: 620, p: 38, c: 81, f: 16, al: 'hải sản' },
-          { id: 'p3', slot: 'Chiều', dish: 'Sữa chua không đường, hạt', kcal: 190, p: 9, c: 16, f: 10, al: 'sữa' },
-          { id: 'p4', slot: 'Tối', dish: 'Canh bí, ức gà, cơm trắng', kcal: 540, p: 42, c: 68, f: 11, al: null }
-        ],
-        safeSwap: { slot: 'Trưa', dish: 'Cơm gạo lứt, đậu phụ sốt cà & ức gà', kcal: 590, p: 39, c: 76, f: 14, al: null }
-      },
-      {
-        id: 'c2',
-        name: 'Nguyễn Thu Hà',
-        note: 'Giảm cân · tuần 4',
-        allergy: null,
-        days: 7,
-        avgKcal: 1420,
-        lastNa: 1840,
-        menu: [
-          { id: 'p5', slot: 'Sáng', dish: 'Khoai lang luộc + 2 trứng gà', kcal: 350, p: 16, c: 44, f: 11, al: 'trứng' },
-          { id: 'p6', slot: 'Trưa', dish: 'Bún gạo lứt thịt nạc, rau luộc', kcal: 510, p: 34, c: 70, f: 9, al: null }
-        ]
-      }
-    ];
-
     const QUICK_FOODS = [
-      { name: 'Cà phê sữa đá', slot: 'BỮA PHỤ', kcal: 115, prot: 3, carb: 16, fat: 4, na: 35, fe: 0.2, ref: '1 ly ~200 ml' },
-      { name: 'Bánh mì trứng', slot: 'BỮA SÁNG', kcal: 340, prot: 14, carb: 42, fat: 12, na: 520, fe: 1.8, ref: '1 ổ vừa' },
-      { name: 'Cá kho tộ & cơm', slot: 'BỮA TỐI', kcal: 540, prot: 28, carb: 68, fat: 16, na: 910, fe: 1.1, ref: '1 phần ăn tối' }
+      { id: 'qf1', name: 'Cà phê sữa đá', slot: 'BỮA PHỤ', kind: 'drink', kcal: 145, prot: 3, carb: 21, fat: 5, na: 45, sfa: 3.1, sugar: 18, fe: 0.2, ref: '1 ly 250 ml' },
+      { id: 'qf2', name: 'Bánh mì trứng', slot: 'BỮA SÁNG', kind: 'food', kcal: 365, prot: 14, carb: 42, fat: 15, na: 580, sfa: 4.5, sugar: 4, fe: 2.1, ref: '1 ổ 160 g' },
+      { id: 'qf3', name: 'Cá kho tộ & cơm', slot: 'BỮA TỐI', kind: 'food', kcal: 540, prot: 28, carb: 68, fat: 16, na: 890, sfa: 3.8, sugar: 5, fe: 1.9, ref: '1 phần 320 g' },
+      { id: 'qf4', name: 'Sữa chua không đường', slot: 'BỮA PHỤ', kind: 'drink', kcal: 72, prot: 4, carb: 6, fat: 3, na: 55, sfa: 2.0, sugar: 5, fe: 0.1, ref: '1 hộp 100 g' },
+      { id: 'qf5', name: 'Trà đá không đường', slot: 'BỮA PHỤ', kind: 'drink', kcal: 0, prot: 0, carb: 0, fat: 0, na: 5, sfa: 0, sugar: 0, fe: 0, ref: '1 ly 300 ml' }
     ];
 
-    /* ======================== STATE ======================== */
+    const PACKAGED_DB = {
+      '893458801211': { name: 'Sữa đậu nành ít đường Fami (200 ml)', per100: { kcal: 52, prot: 2.4, carb: 5.8, fat: 1.9, sfa: 0.3, sugar: 4.2, fiber: 0.4, na: 32 }, defaultG: 200 },
+      '893603602112': { name: 'Yến mạch nguyên cán hộp nhỏ', per100: { kcal: 379, prot: 13.2, carb: 67.7, fat: 6.5, sfa: 1.1, sugar: 0.9, fiber: 10.1, na: 6 }, defaultG: 45 }
+    };
+
+    const COMPENDIUM_ACTS = [
+      { id: 'sleep', name: 'Ngủ nghỉ', par: 1.0, group: 'Nghỉ ngơi' },
+      { id: 'desk', name: 'Làm việc máy tính / ngồi học', par: 1.4, group: 'Sinh hoạt' },
+      { id: 'walk', name: 'Đi bộ nhanh ngoài trời', par: 3.8, group: 'Vận động' },
+      { id: 'run', name: 'Chạy bộ nhẹ 8 km/h', par: 8.0, group: 'Thể thao' },
+      { id: 'gym', name: 'Tập tạ kháng lực', par: 5.0, group: 'Phòng tập' },
+      { id: 'chore', name: 'Nấu ăn & dọn dẹp nhà', par: 2.5, group: 'Sinh hoạt' }
+    ];
+
+    const PRO_TEMPLATES = [
+      { id: 'tpl1', name: 'Thực đơn 1.800 kcal · Giảm muối, đủ đạm', kcal: 1800, p: 95, c: 220, f: 58, meals: ['Sáng: Bún mọc rau (420 kcal)', 'Trưa: Cơm gạo lứt + Ức gà áp chảo + Canh bí (640 kcal)', 'Tối: Đậu phụ sốt cà + Cá diêu hồng hấp + Rau luộc (580 kcal)', 'Phụ: Sữa chua không đường (160 kcal)'] },
+      { id: 'tpl2', name: 'Thực đơn 2.200 kcal · Tăng cơ người tập gym', kcal: 2200, p: 135, c: 270, f: 62, meals: ['Sáng: Phở bò tái nạm ít béo (510 kcal)', 'Trưa: Cơm trắng + Thăn bò xào bông cải (780 kcal)', 'Tối: Cá hồi áp chảo + Khoai lang + Salad (690 kcal)', 'Phụ: 1 muỗng Whey + Chuối chín (220 kcal)'] }
+    ];
+
+    /* ========= Persistent Origin-Parity State ========= */
     const state = {
-      role: 'user',
-      theme: 'light',
-      tab: 'today', // today | manual | history | insights | profile
-      flow: 'idle', // idle | reading | review
+      role: 'user',       // user | pro | pt
+      theme: 'light',     // light | dark
+      tab: 'today',       // today | history | manual | insights | profile
+      subPage: null,      // null | activity | workout | live | plan | supplements | report | onboarding
+      manualTab: 'quick', // quick | packaged | recipes
+      flow: 'idle',       // idle | reading | review
       readStep: 0,
-      meals: JSON.parse(JSON.stringify(INITIAL_MEALS)),
-      draft: null,
       queued: false,
-      selectedNutrient: 'na',
+      easyMode: false,
+      easyExpanded: false,
+      selectedDay: '26/12',
       sharePro: true,
-      proClients: JSON.parse(JSON.stringify(PRO_CLIENTS)),
-      selectedClientId: 'c1',
-      proSub: 'clients', // clients | detail | plan
-      toastTimer: null
+      sharePt: true,
+      expertUnread: true,
+      language: 'vi',
+      foodTable: 'vn',
+      knowledgeLevel: 'familiar', // beginner | familiar | expert
+      remindersOn: true,
+      petEnabled: true,
+      petKind: 'Măng Non',
+      selectedNutrient: 'prot',
+      weekOffset: 0,
+      historyFilter: '7days',
+      selectedClientId: 'minh-anh',
+      selectedTraineeId: 'minh-anh',
+      proDaysRange: 7,
+      tourStep: 0,
+      profile: {
+        name: 'Trần Minh Anh',
+        age: 32,
+        gender: 'female',
+        heightCm: 162,
+        weightKg: 60.5,
+        activity: 'light',
+        goalType: 'lose',
+        goalKg: 57,
+        bodyFocus: 'Giảm mỡ',
+        ownMacroEnabled: false,
+        ownKcal: 1750,
+        ownProt: 95,
+        ownCarb: 210,
+        ownFat: 58
+      },
+      expertTarget: {
+        nutritionist: 'ThS. Lan',
+        enabled: true,
+        kcal: 1850,
+        prot: 90,
+        note: 'Bổ sung thêm rau xanh vào bữa trưa và giảm nước mắm chấm để giữ natri dưới 2.000 mg/ngày nhé.'
+      },
+      supplements: [
+        { id: 'sup1', name: 'Whey Protein Isolate (1 muỗng)', serving: '30 g', kcal: 115, prot: 25, carb: 1, fat: 0.5, takenToday: true },
+        { id: 'sup2', name: 'Dầu cá Omega-3 (2 viên)', serving: '2 viên', kcal: 20, prot: 0, carb: 0, fat: 2, takenToday: true },
+        { id: 'sup3', name: 'Vitamin D3 1000 IU', serving: '1 viên', kcal: 0, prot: 0, carb: 0, fat: 0, takenToday: false }
+      ],
+      activityDiaryMin: { sleep: 450, desk: 540, walk: 45, run: 0, gym: 45, chore: 60 },
+      workouts: [
+        { id: 'wk1', date: '26/12', title: 'Đẩy ngực & Vai · 42 phút', kcal: 235, sets: 'Đẩy ngực 3×10 (40 kg) · Đẩy vai 3×12 (12 kg)', rpe: 7, cheers: ['👏 PT Huy', '🔥 Minh Tú'] },
+        { id: 'wk2', date: '24/12', title: 'Squat & Chân · 50 phút', kcal: 290, sets: 'Squat 4×8 (60 kg) · Lunge 3×10 (16 kg)', rpe: 8, cheers: ['💪 PT Huy'] }
+      ],
+      liveWorkout: { running: false, sec: 0, exercise: 'Squat tạ đòn', weight: 50, reps: 10, setsDone: 2 },
+      inBodyHistory: [
+        { date: '26/12/2026', weight: 60.5, fatPct: 26.8, smm: 24.4, source: 'Ảnh InBody (AI đọc)' },
+        { date: '12/12/2026', weight: 61.3, fatPct: 27.6, smm: 24.2, source: 'Ảnh InBody (AI đọc)' }
+      ],
+      recipes: [
+        { id: 'rec1', name: 'Ức gà áp chảo sốt chanh leo', servings: 2, totalKcal: 580, totalProt: 68, totalCarb: 24, totalFat: 22 },
+        { id: 'rec2', name: 'Canh chua cá lóc nấu thơm', servings: 3, totalKcal: 630, totalProt: 54, totalCarb: 48, totalFat: 21 }
+      ],
+      todayPlan: [
+        { id: 'pl1', slot: 'BỮA TỐI', name: 'Cơm gạo lứt + Ức gà áp chảo + Canh cải', kcal: 540, prot: 42, carb: 58, fat: 14, logged: false },
+        { id: 'pl2', slot: 'BỮA PHỤ', name: 'Sữa chua không đường + 1 quả chuối', kcal: 160, prot: 5, carb: 28, fat: 3, logged: false }
+      ],
+      meals: [
+        {
+          id: 'm1', slot: 'BỮA SÁNG', time: '07:30', name: 'Phở bò tái chín', kcal: 450, prot: 25, carb: 55, fat: 14, na: 1420, sfa: 5.2, sugar: 4, fe: 3.1,
+          items: [
+            { name: 'Bánh phở tươi', grams: 160, kcal: 230, prot: 4.0, carb: 52.0, fat: 0.4, na: 120, src: 'bang', ref: '1 tô vừa ≈ 160 g', rawConv: 2.0, rawFrom: 'bánh phở khô', calcium: '18 mg', iron: '0,6 mg', fiber: '0,8 g' },
+            { name: 'Thịt bò tái & nạm', grams: 85, kcal: 155, prot: 18.5, carb: 0, fat: 8.8, na: 65, src: 'bang', ref: '1 phần thịt ≈ 85 g', rawConv: 1.25, rawFrom: 'thịt bò sống', calcium: '9 mg', iron: '2,3 mg', fiber: '0 g' },
+            { name: 'Nước dùng phở bò (uống một nửa)', grams: 220, kcal: 65, prot: 2.5, carb: 3.0, fat: 4.8, na: 1235, src: 'uoc', ref: 'ước tính ½ tô nước', rawConv: null, calcium: 'CHƯA ĐỦ DỮ LIỆU', iron: '0,2 mg', fiber: '0 g' }
+          ]
+        },
+        {
+          id: 'm2', slot: 'BỮA TRƯA', time: '12:15', name: 'Cơm tấm sườn (phần vừa)', kcal: 790, prot: 37, carb: 95, fat: 31, na: 1310, sfa: 9.8, sugar: 6, fe: 2.6,
+          items: [
+            { name: 'Cơm trắng', grams: 200, kcal: 276, prot: 5.4, carb: 62.6, fat: 0.4, na: 8, src: 'bang', ref: '1 chén đầy ≈ 200 g', rawConv: 2.2, rawFrom: 'gạo tẻ sống', calcium: '12 mg', iron: '0,8 mg', fiber: '0,6 g' },
+            { name: 'Sườn nướng mật ong', grams: 130, kcal: 342, prot: 26.0, carb: 10.0, fat: 22.0, na: 620, src: 'sua', ref: '1 miếng sườn ≈ 130 g', rawConv: 1.25, rawFrom: 'thịt lợn sống', calcium: '15 mg', iron: '1,5 mg', fiber: '0 g' },
+            { name: 'Chả trứng & mỡ hành', grams: 65, kcal: 172, prot: 5.6, carb: 22.4, fat: 8.6, na: 682, src: 'anh', ref: '1 miếng chả', rawConv: null, calcium: 'CHƯA ĐỦ DỮ LIỆU', iron: '0,3 mg', fiber: '0,4 g' }
+          ]
+        }
+      ],
+      draft: null,
+      packagedForm: { code: '893458801211', name: 'Sữa đậu nành ít đường Fami (200 ml)', grams: 200, kcal100: 52, prot100: 2.4, carb100: 5.8, fat100: 1.9, na100: 32, slot: 'BỮA PHỤ' },
+      proClients: [
+        {
+          id: 'minh-anh', name: 'Trần Minh Anh', note: 'Tiểu đường type 2 · dị ứng hải sản', allergy: 'Hải sản',
+          avgKcal: 1540, days: 6, lastNa: 2730, targetKcal: 1850, targetProt: 90,
+          menu: [
+            { id: 'pm1', slot: 'SÁNG', dish: 'Cháo yến mạch, trứng luộc', kcal: 380, p: 18, c: 52, f: 11, al: null },
+            { id: 'pm2', slot: 'TRƯA', dish: 'Cơm gạo lứt, cá hấp, rau luộc', kcal: 540, p: 36, c: 64, f: 12, al: 'Hải sản' },
+            { id: 'pm3', slot: 'TỐI', dish: 'Canh bí đỏ thịt bằm, cải ngọt', kcal: 420, p: 24, c: 48, f: 13, al: null }
+          ],
+          safeSwap: { slot: 'TRƯA', dish: 'Đậu phụ sốt cà & ức gà áp chảo', kcal: 520, p: 38, c: 54, f: 14, al: null }
+        },
+        {
+          id: 'thu-ha', name: 'Nguyễn Thu Hà', note: 'Tăng cân sau sinh · không dị ứng', allergy: null,
+          avgKcal: 2140, days: 7, lastNa: 1820, targetKcal: 2200, targetProt: 110,
+          menu: [
+            { id: 'ph1', slot: 'SÁNG', dish: 'Phở gà ta & sữa hạt', kcal: 520, p: 28, c: 65, f: 15, al: null },
+            { id: 'ph2', slot: 'TRƯA', dish: 'Cá hồi áp chảo, cơm trắng, súp lơ', kcal: 710, p: 44, c: 76, f: 24, al: null }
+          ]
+        }
+      ],
+      ptClients: [
+        {
+          id: 'minh-anh', name: 'Trần Minh Anh', facts: 'Nữ, 32 tuổi · 162 cm · 60,5 kg',
+          goal: '57 kg · Ưu tiên: Giảm mỡ',
+          inbody: 'Đo 26/12/2026: mỡ 26,8% · cơ xương 24,4 kg · 60,5 kg',
+          workouts30: 14, lastWorkout: 'Hôm nay',
+          sessions: ['26/12: Đẩy ngực & Vai (42 phút · RPE 7 · 235 kcal)', '24/12: Squat & Chân (50 phút · RPE 8 · 290 kcal)']
+        },
+        {
+          id: 'hoang-nam', name: 'Lê Hoàng Nam', facts: 'Nam, 27 tuổi · 175 cm · 71,2 kg',
+          goal: '74 kg · Ưu tiên: Tăng cơ',
+          inbody: 'Đo 23/12/2026: mỡ 15,4% · cơ xương 33,8 kg · 71,2 kg',
+          workouts30: 18, lastWorkout: 'Hôm qua',
+          sessions: ['25/12: Kéo lưng & Tay sau (55 phút · RPE 8 · 320 kcal)']
+        }
+      ]
     };
 
+    const DAYS7 = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+    const NUTS_BASE = {
+      kcal: { label: 'Năng lượng', unit: 'kcal', week: [1740, 1890, 1620, 1950, 1780, 1615, 0], note: 'Tổng bữa ăn + thực phẩm bổ sung so với mục tiêu hằng ngày.' },
+      prot: { label: 'Đạm', unit: 'g', week: [82, 91, 78, 94, 86, 79, 0], note: 'Đủ lượng đạm cần thiết từ thịt, cá, trứng, sữa và whey.' },
+      carb: { label: 'Tinh bột', unit: 'g', week: [215, 238, 195, 245, 222, 204, 0], note: 'Nguồn chính từ cơm, bánh phở, bánh mì.' },
+      fat: { label: 'Chất béo', unit: 'g', week: [54, 62, 48, 65, 58, 52, 0], note: 'Chủ yếu từ món nướng, chiên và dầu thực vật.' },
+      na: { label: 'Natri', unit: 'mg', week: [2150, 2490, 1890, 2810, 2240, 1960, 0], note: 'Khuyến nghị Viện Dinh dưỡng < 2.000 mg/ngày; phần cao đến từ nước dùng và nước chấm.' }
+    };
+
+    const MICRO_TABLE = [
+      { key: 'sfa', label: 'Chất béo bão hoà', val: '15,0 g', target: '< 20 g', pct: 75, group: 'fat_sugar' },
+      { key: 'sugar', label: 'Đường tự do', val: '10,0 g', target: '< 25 g', pct: 40, group: 'fat_sugar' },
+      { key: 'fiber', label: 'Chất xơ', val: '14,2 g', target: '22 g', pct: 65, group: 'micro' },
+      { key: 'ca', label: 'Canxi', val: '518 mg', target: '800 mg', pct: 65, group: 'micro' },
+      { key: 'fe', label: 'Sắt', val: '5,7 mg', target: '18 mg', pct: 32, group: 'micro' },
+      { key: 'vitd', label: 'Vitamin D', val: 'CHƯA ĐỦ DỮ LIỆU', target: '15 µg', pct: null, group: 'micro' },
+      { key: 'zn', label: 'Kẽm', val: 'CHƯA ĐỦ DỮ LIỆU', target: '8 mg', pct: null, group: 'micro' }
+    ];
+
+    /* ========= Math & Helpers (Henry 2005 × FAO PAL) ========= */
     const vn = (n) => Math.round(n).toLocaleString('vi-VN');
-    const sumMeals = (k) => state.meals.reduce((s, m) => s + (m[k] || 0), 0);
+    const fmt1 = (n) => Number(n).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-    /* ======================== ICONS & SRC TAG ======================== */
-    const I = {
-      cam: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.2-2h6.9l1.2 2h1.9A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg>`,
-      q: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.2 9a2.9 2.9 0 1 1 3.7 2.8c-.7.2-1 .8-1 1.5v.7"/><circle cx="12" cy="17.6" r="1.1" fill="currentColor" stroke="none"/></svg>`,
-      today: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.6h17M8 3v3.6M16 3v3.6"/></svg>`,
-      hist: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></svg>`,
-      plus: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></svg>`,
-      sum: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V9M10 19.5V4.5M16 19.5v-7M21 19.5H3"/></svg>`,
-      me: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="3.9"/><path d="M4.8 20c.9-3.5 3.8-5.4 7.2-5.4s6.3 1.9 7.2 5.4"/></svg>`,
-      bowl: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 11h17.6a8.8 8.8 0 0 1-8.8 8.2A8.8 8.8 0 0 1 3.2 11z"/><path d="M8.6 7.4c0-1.5 1.5-1.8 1.5-3.1M13 7.4c0-1.9 1.8-2 1.8-3.6"/></svg>`
-    };
-
-    const SRC_LABEL = { anh: 'ảnh đoán', bang: 'cỡ chuẩn', uoc: 'ước tính', sua: 'bạn sửa' };
-
-    function renderSrc(kind) {
-      return `<span class="src-tag src-${kind}">${SRC_LABEL[kind]}</span>`;
+    function henryBMR(p) {
+      if (p.gender === 'male') {
+        return p.age < 30 ? 14.4 * p.weightKg + 313 * (p.heightCm / 100) + 113 : 11.4 * p.weightKg + 541 * (p.heightCm / 100) - 137;
+      }
+      return p.age < 30 ? 10.4 * p.weightKg + 615 * (p.heightCm / 100) - 282 : 8.18 * p.weightKg + 502 * (p.heightCm / 100) - 11.6;
     }
 
-    function formatFormula(p, gramsShown) {
-      if (!p.formula) return null;
-      if (p.formula.includes('CƠM CHÍN ÷ 2,5')) {
-        return `${gramsShown} G CƠM CHÍN ÷ 2,5 = ${Math.round(gramsShown / 2.5)} G GẠO KHÔ`;
-      }
-      if (p.formula.includes('NƯỚNG ÷ 0,75')) {
-        return `${gramsShown} G NƯỚNG ÷ 0,75 = ${Math.round(gramsShown / 0.75)} G THỊT SỐNG`;
-      }
-      return p.formula;
+    function diaryPAL() {
+      const entries = Object.entries(state.activityDiaryMin);
+      const totMin = entries.reduce((s, [, m]) => s + m, 0);
+      if (!totMin) return PAL_MAP[state.profile.activity];
+      const weighted = entries.reduce((s, [id, m]) => {
+        const a = COMPENDIUM_ACTS.find((x) => x.id === id);
+        return s + (a ? a.par : 1.4) * m;
+      }, 0);
+      return +(weighted / totMin).toFixed(2);
     }
 
-    /* ======================== CONTROLS ======================== */
+    function computeTargets() {
+      const p = state.profile;
+      const bmr = Math.round(henryBMR(p));
+      const pal = diaryPAL();
+      const tdee = Math.round(bmr * pal);
+      const adj = p.goalType === 'lose' ? -300 : p.goalType === 'gain' ? 250 : 0;
+      const computedKcal = Math.max(1200, tdee + adj);
+      const exp = state.sharePro && state.expertTarget.enabled ? state.expertTarget : null;
+      const goalKcal = exp ? exp.kcal : (p.ownMacroEnabled ? p.ownKcal : computedKcal);
+      const goalProt = exp ? exp.prot : (p.ownMacroEnabled ? p.ownProt : Math.round((goalKcal * 0.2) / 4));
+      const goalCarb = p.ownMacroEnabled ? p.ownCarb : Math.round((goalKcal * 0.5) / 4);
+      const goalFat = p.ownMacroEnabled ? p.ownFat : Math.round((goalKcal * 0.3) / 9);
+      return { bmr, pal, tdee, computedKcal, kcal: goalKcal, prot: goalProt, carb: goalCarb, fat: goalFat, na: 2000, fromExpert: !!exp };
+    }
+
+    function sumSupps(k) {
+      return state.supplements.filter((s) => s.takenToday).reduce((sum, s) => sum + (s[k] || 0), 0);
+    }
+    function sumMeals(k) {
+      const mealVal = state.meals.reduce((s, m) => s + (m[k] || 0), 0);
+      if (k === 'kcal' || k === 'prot' || k === 'carb' || k === 'fat') return mealVal + Math.round(sumSupps(k));
+      return mealVal;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, onUndo) {
+      const el = document.getElementById('toast');
+      const undo = document.getElementById('toast-undo');
+      document.getElementById('toast-msg').textContent = msg;
+      if (onUndo) {
+        undo.style.display = 'inline-block';
+        undo.onclick = () => { el.classList.remove('show'); onUndo(); };
+      } else {
+        undo.style.display = 'none';
+      }
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+    }
+
     function setRole(role) {
       state.role = role;
-      document.getElementById('role-user').classList.toggle('active', role === 'user');
-      document.getElementById('role-pro').classList.toggle('active', role === 'pro');
-      clearTimeout(state.toastTimer);
-      document.getElementById('toast-root').innerHTML = '';
+      state.flow = 'idle';
+      state.subPage = null;
+      document.getElementById('role-user').classList.toggle('on', role === 'user');
+      document.getElementById('role-pro').classList.toggle('on', role === 'pro');
+      document.getElementById('role-pt').classList.toggle('on', role === 'pt');
+      document.getElementById('app').className = role === 'user' ? 'app-shell with-side' : 'app-shell';
       render();
     }
-
     function toggleTheme() {
       state.theme = state.theme === 'light' ? 'dark' : 'light';
-      document.getElementById('root').setAttribute('data-theme', state.theme);
-      document.getElementById('theme-toggle').textContent = state.theme === 'light' ? 'Phòng tối' : 'Field Notes';
+      document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : '');
+      document.getElementById('theme-btn').textContent = state.theme === 'light' ? 'Phòng tối' : 'Field Notes';
+      document.getElementById('theme-tag').textContent = state.theme === 'light'
+        ? 'Field Notes · Nói có sách, mách có chứng'
+        : 'Darkroom · Nền đen ấm #141210';
       render();
     }
-
-    function setTab(t) {
-      state.tab = t;
-      state.flow = 'idle';
-      render();
+    function setTab(tab) {
+      state.tab = tab; state.flow = 'idle'; state.subPage = null; render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    function openSubPage(sub) { state.subPage = sub; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-    function showToast(msg, undoFn) {
-      clearTimeout(state.toastTimer);
-      const root = document.getElementById('toast-root');
-      root.innerHTML = `<div class="toast-bar"><span>${msg}</span>${undoFn ? `<button onclick="runUndo()">Hoàn tác</button>` : ''}</div>`;
-      window._undo = undoFn || null;
-      state.toastTimer = setTimeout(() => { root.innerHTML = ''; }, 3600);
+    function formatFormula(p, gramsShown) {
+      if (!p.rawConv) return null;
+      return `Chín ${gramsShown} g ÷ ${String(p.rawConv).replace('.', ',')} = ${Math.round(gramsShown / p.rawConv)} g ${p.rawFrom} · TPVN 2007`;
     }
-    window.runUndo = () => {
-      if (window._undo) window._undo();
-      document.getElementById('toast-root').innerHTML = '';
-    };
-
+    function renderSrc(kind) {
+      const m = { bang: ['src-bang', 'Bảng TPVN'], sua: ['src-sua', 'Bạn sửa'], anh: ['src-anh', 'AI ước tính'], uoc: ['src-uoc', 'Ước tính'], nhan: ['src-bang', 'Nhãn SP'] }[kind] || ['src-anh', 'AI'];
+      return `<span class="src-tag ${m[0]}">${m[1]}</span>`;
+    }
     function openSheet(html) {
       document.getElementById('modal-root').innerHTML = `<div class="sheet-backdrop" onclick="if(event.target===this)closeSheet()"><div class="sheet-panel">${html}</div></div>`;
     }
-    function closeSheet() {
-      document.getElementById('modal-root').innerHTML = '';
-    }
+    function closeSheet() { document.getElementById('modal-root').innerHTML = ''; }
 
-    /* ======================== CONSUMER FLOWS ======================== */
-    function renderRing(eaten, goal) {
-      const left = goal - eaten, r = 56, C = 2 * Math.PI * r, pct = Math.min(1, eaten / goal);
-      return `
-        <div style="position:relative;width:136px;height:136px;flex:none">
-          <svg width="136" height="136" viewBox="0 0 136 136" aria-hidden="true">
-            <circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--track)" stroke-width="11"/>
-            <circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--olive)" stroke-width="11" stroke-linecap="round"
-              stroke-dasharray="${C * pct} ${C}" transform="rotate(-90 68 68)"/>
-          </svg>
-          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
-            <div class="tabular" style="font-size:28px;font-weight:600;line-height:1">${left >= 0 ? vn(left) : vn(Math.abs(left))}</div>
-            <div style="font-size:13px;color:var(--muted)">${left >= 0 ? 'kcal còn lại' : 'kcal vượt'}</div>
-          </div>
+    /* ========= Modals: Help, Tour, Voice, Meal Detail/Edit ========= */
+    function openTourMenuSheet() {
+      const steps = [
+        ['1. Chụp & Đọc món', 'Ảnh tải lên hàng đợi nền; bạn có thể rời màn hình vẫn giữ kết quả.'],
+        ['2. Chia mâm & Nước dùng', 'Tỉ lệ Cả đĩa / ½ / ⅓ / ¼ và chọn lượng uống nước dùng (Hết / Một nửa / Ít / Không uống).'],
+        ['3. Vận động & Tập tạ', 'PAL thực tế từ Compendium tự điều chỉnh mục tiêu kcal của ngày hôm nay.'],
+        ['4. Quyền riêng tư Pro vs PT', 'Chuyên gia dinh dưỡng xem bữa ăn nếu bạn bật; HLV (PT) chỉ xem số đo InBody & buổi tập.']
+      ];
+      openSheet(`
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="font-size:20px;font-weight:600">Hướng dẫn sử dụng (Tour)</h2>
+          <button class="btn btn-gh" style="min-height:36px" onclick="closeSheet()">Đóng</button>
         </div>
-      `;
+        <div style="display:grid;gap:8px;margin-top:12px">
+          ${steps.map(([t, d]) => `<div class="card" style="padding:12px"><strong>${t}</strong><div style="font-size:15px;color:var(--muted)">${d}</div></div>`).join('')}
+        </div>
+      `);
     }
 
-    function renderBar(label, now, goal, color, onClickAttr) {
-      const pct = Math.min(100, Math.round((now / goal) * 100));
-      return `
-        <button ${onClickAttr} style="display:flex;flex-direction:column;gap:4px;width:100%;text-align:left">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
-            <span style="font-size:15px;font-weight:600">${label}</span>
-            <span class="mono tabular" style="font-size:13px;color:var(--muted)">${Math.round(now)} / ${goal} g</span>
+    function openHelpSheet() {
+      const tgt = computeTargets();
+      openSheet(`
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <h2 style="font-size:24px;font-weight:600">Cách ứng dụng tính số liệu</h2>
+          <button class="btn btn-gh" style="min-height:36px;padding:0 12px" onclick="closeSheet()">Đóng</button>
+        </div>
+        <div style="display:grid;gap:12px;margin-top:12px">
+          <div class="card" style="padding:12px">
+            <div class="lab">1. CHUYỂN HOÁ CƠ BẢN (HENRY 2005 × FAO PAL)</div>
+            <p style="font-size:15px;color:var(--muted);margin-top:4px">BMR = <strong>${vn(tgt.bmr)} kcal</strong> × hệ số vận động hôm nay PAL <strong>${fmt1(tgt.pal)}</strong> = tiêu hao <strong>${vn(tgt.tdee)} kcal</strong>. Mục tiêu ăn hiện tại: <strong>${vn(tgt.kcal)} kcal</strong>.</p>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
-        </button>
-      `;
+          <div class="card" style="padding:12px">
+            <div class="lab">2. QUY ĐỔI THỰC PHẨM SỐNG / CHÍN</div>
+            <p style="font-size:15px;color:var(--muted);margin-top:4px">Món cơm, phở, thịt nấu chín được quy đổi ngược về trọng lượng sống trước khi tra <strong>${FOOD_TABLES[state.foodTable]}</strong>.</p>
+          </div>
+          <div class="card" style="padding:12px">
+            <div class="lab">3. KHI THIẾU DỮ LIỆU VI CHẤT</div>
+            <p style="font-size:15px;color:var(--muted);margin-top:4px">Các ô thiếu trong bảng luôn hiển thị nhãn <span class="src-tag src-uoc">CHƯA ĐỦ DỮ LIỆU</span> thay vì điền số 0 giả.</p>
+          </div>
+          <button class="btn btn-ol" onclick="closeSheet();openTourMenuSheet()">Mở hướng dẫn từng bước</button>
+        </div>
+      `);
     }
 
-    function startPhotoFlow() {
-      state.flow = 'reading';
-      state.readStep = 0;
-      state.draft = {
-        slot: 'BỮA TỐI',
-        name: 'Cơm tấm sườn nướng (AI đọc)',
-        trayShare: 1,
-        sauceChoice: null,
-        parts: LUNCH_PARTS_PRESET.map((p) => ({ ...p, mult: 1 }))
-      };
-      render();
-      setTimeout(() => { if (state.flow === 'reading') { state.readStep = 1; render(); } }, 650);
-      setTimeout(() => { if (state.flow === 'reading') { state.readStep = 2; render(); } }, 1300);
+    function openVoiceLogModal() {
+      openSheet(`
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="lab">GHI BẰNG GIỌNG NÓI (SPEECH INPUT)</div>
+          <button class="btn btn-gh" style="min-height:36px" onclick="closeSheet()">Huỷ</button>
+        </div>
+        <h2 style="font-size:20px;font-weight:600;margin-top:8px">Nói hoặc gõ câu mô tả bữa ăn</h2>
+        <textarea id="voice-txt" class="field" rows="3" style="margin-top:12px">Bữa tối ăn một chén cơm trắng với 100 gam cá kho tộ và nửa tô canh chua</textarea>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btn-ol" style="flex:1" onclick="logVoiceMeal()">Phân tích &amp; lưu ngay</button>
+        </div>
+      `);
     }
-
-    function calcDraftTotals() {
-      const d = state.draft;
-      if (!d) return { kcal: 0, prot: 0, carb: 0, fat: 0, na: 0 };
-      const sum = d.parts.reduce((acc, p) => {
-        const f = p.mult * d.trayShare;
-        return {
-          kcal: acc.kcal + Math.round(p.kcal * f),
-          prot: acc.prot + p.prot * f,
-          carb: acc.carb + p.carb * f,
-          fat: acc.fat + p.fat * f,
-          na: acc.na + Math.round(p.na * f)
-        };
-      }, { kcal: 0, prot: 0, carb: 0, fat: 0, na: 0 });
-      if (d.sauceChoice !== null) {
-        const o = SAUCE_CHOICE.opts[d.sauceChoice];
-        sum.kcal += Math.round(o.kcal * d.trayShare);
-        sum.prot += o.prot * d.trayShare;
-        sum.carb += o.carb * d.trayShare;
-        sum.fat += o.fat * d.trayShare;
-        sum.na += Math.round(o.na * d.trayShare);
-      }
-      return sum;
-    }
-
-    function setDraftMult(idx, m) {
-      state.draft.parts[idx].mult = m;
-      state.draft.parts[idx].src = m === 1 ? LUNCH_PARTS_PRESET[idx].src : 'sua';
-      render();
-    }
-
-    function saveReviewedMeal() {
-      const d = state.draft;
-      if (d.sauceChoice === null) {
-        showToast('Còn 1 thành phần cần chọn ("Nước mắm pha")');
-        return;
-      }
-      const items = d.parts.map((p) => {
-        const gramsShown = Math.round(p.baseGrams * p.mult * d.trayShare);
-        return {
-          name: p.name,
-          grams: gramsShown,
-          kcal: Math.round(p.kcal * p.mult * d.trayShare),
-          prot: +(p.prot * p.mult * d.trayShare).toFixed(1),
-          carb: +(p.carb * p.mult * d.trayShare).toFixed(1),
-          fat: +(p.fat * p.mult * d.trayShare).toFixed(1),
-          na: Math.round(p.na * p.mult * d.trayShare),
-          src: p.src,
-          ref: p.ref,
-          formula: formatFormula(p, gramsShown),
-          calcium: p.calcium
-        };
-      });
-      const o = SAUCE_CHOICE.opts[d.sauceChoice];
-      items.push({
-        name: o.name,
-        grams: Math.round(SAUCE_CHOICE.grams * d.trayShare),
-        kcal: Math.round(o.kcal * d.trayShare),
-        prot: +(o.prot * d.trayShare).toFixed(1),
-        carb: +(o.carb * d.trayShare).toFixed(1),
-        fat: +(o.fat * d.trayShare).toFixed(1),
-        na: Math.round(o.na * d.trayShare),
-        src: 'uoc',
-        ref: 'bạn chọn ở Kết quả',
-        formula: null,
-        calcium: 'CHƯA ĐỦ DỮ LIỆU'
-      });
+    function logVoiceMeal() {
+      const txt = (document.getElementById('voice-txt')?.value || '').trim();
       const added = {
-        id: 'm-' + Date.now(),
-        slot: d.slot,
-        time: '19:15',
-        name: d.name + (d.trayShare < 1 ? ` (phần ${d.trayShare === 0.5 ? '½' : d.trayShare === 0.33 ? '⅓' : '¼'})` : ''),
-        kcal: items.reduce((s, x) => s + x.kcal, 0),
-        prot: Math.round(items.reduce((s, x) => s + x.prot, 0)),
-        carb: Math.round(items.reduce((s, x) => s + x.carb, 0)),
-        fat: Math.round(items.reduce((s, x) => s + x.fat, 0)),
-        na: items.reduce((s, x) => s + x.na, 0),
-        fe: 1.5,
-        items
+        id: 'm-' + Date.now(), slot: 'BỮA TỐI', time: '19:05',
+        name: txt ? txt.slice(0, 46) + (txt.length > 46 ? '…' : '') : 'Bữa tối ghi giọng nói',
+        kcal: 485, prot: 27, carb: 64, fat: 13, na: 860, sfa: 3.1, sugar: 4, fe: 1.8,
+        items: [{ name: 'Phần ăn từ giọng nói', grams: 280, kcal: 485, prot: 27, carb: 64, fat: 13, na: 860, src: 'anh', ref: 'AI bóc tách giọng nói', rawConv: null, calcium: '48 mg', iron: '1,8 mg', fiber: '2,1 g' }]
       };
       state.meals.push(added);
-      state.flow = 'idle';
-      state.draft = null;
-      state.tab = 'today';
-      render();
-      showToast(`Đã lưu ${added.name} (${vn(added.kcal)} kcal)`, () => {
-        state.meals = state.meals.filter((x) => x.id !== added.id);
-        render();
-      });
+      closeSheet(); render();
+      showToast(`Đã ghi từ giọng nói (+${added.kcal} kcal)`, () => { state.meals = state.meals.filter((x) => x.id !== added.id); render(); });
     }
 
-    function addQuickMeal(name) {
-      if (name === 'Như hôm qua') {
-        const clone = { ...JSON.parse(JSON.stringify(INITIAL_MEALS[0])), id: 'm-' + Date.now(), slot: 'BỮA CHIỀU', time: '15:40', name: 'Phở bò (như hôm qua)' };
-        state.meals.push(clone);
-        render();
-        showToast('Đã thêm Phở bò (như hôm qua · 450 kcal)', () => {
-          state.meals = state.meals.filter((x) => x.id !== clone.id);
-          render();
-        });
-        return;
-      }
-      const q = QUICK_FOODS.find((x) => x.name === name) || QUICK_FOODS[0];
-      const added = {
-        id: 'm-' + Date.now(),
-        slot: q.slot,
-        time: '15:30',
-        name: q.name,
-        kcal: q.kcal, prot: q.prot, carb: q.carb, fat: q.fat, na: q.na, fe: q.fe,
-        items: [{ name: q.name, grams: 150, kcal: q.kcal, prot: q.prot, carb: q.carb, fat: q.fat, na: q.na, src: 'bang', ref: q.ref, formula: null, calcium: 'CHƯA ĐỦ DỮ LIỆU' }]
-      };
-      state.meals.push(added);
-      render();
-      showToast(`Đã thêm ${q.name} (+${q.kcal} kcal)`, () => {
-        state.meals = state.meals.filter((x) => x.id !== added.id);
-        render();
-      });
+    function openFamiliarSheet(prefSlot) {
+      const slot = prefSlot || 'BỮA PHỤ';
+      openSheet(`
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="lab">MÓN QUEN &amp; ĐỒ UỐNG (0 AI)</div>
+            <h2 style="font-size:20px;font-weight:600">Thêm nhanh vào ${slot}</h2>
+          </div>
+          <button class="btn btn-gh" style="min-height:36px" onclick="closeSheet()">Đóng</button>
+        </div>
+        <div style="display:grid;gap:8px;margin-top:12px">
+          ${QUICK_FOODS.map((q) => `
+            <button class="card" onclick="addQuickMeal('${q.name}','${slot}');closeSheet()" style="padding:12px;display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%">
+              <div><strong>${q.name}</strong><div style="font-size:15px;color:var(--muted)">${q.ref} · ${q.prot}P / ${q.carb}C / ${q.fat}F</div></div>
+              <span class="tabular" style="font-weight:600;color:var(--olive)">+${q.kcal} kcal</span>
+            </button>
+          `).join('')}
+        </div>
+      `);
     }
 
     function openFoodCardSheet(mealId) {
@@ -793,15 +692,20 @@
       openSheet(`
         <div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
           <div>
-            <div class="lab">${m.slot} · ${m.time} · BẢNG TPVN 2007</div>
+            <div class="lab">${m.slot} · ${m.time} · ${FOOD_TABLES[state.foodTable]}</div>
             <h2 style="font-size:24px;font-weight:600;margin-top:4px">${m.name}</h2>
           </div>
           <button class="btn btn-gh" style="min-height:36px;padding:0 12px" onclick="closeSheet()">Xong</button>
         </div>
         <div class="dash" style="margin:12px 0"></div>
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
-          <span class="lab">Tổng bữa</span>
+          <span class="lab">Tổng bữa (điều chỉnh tỷ lệ ăn)</span>
           <span class="tabular" style="font-size:20px;font-weight:600">${vn(m.kcal)} kcal · ${m.prot}P / ${m.carb}C / ${m.fat}F</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          ${[['½×', 0.5], ['1×', 1], ['1½×', 1.5]].map(([lbl, mult]) => `
+            <button class="chip" onclick="scaleSavedMeal('${m.id}',${mult})">Đổi khẩu phần sang ${lbl}</button>
+          `).join('')}
         </div>
         <div style="display:grid;gap:8px">
           ${m.items.map((it) => `
@@ -816,57 +720,392 @@
                   ${renderSrc(it.src)}
                 </div>
               </div>
-              ${it.formula ? `<div class="mono" style="font-size:13px;margin-top:8px;padding:8px;border-radius:8px;background:var(--wash);color:var(--olive)">${it.formula}</div>` : ''}
-              <div class="dash" style="margin-top:8px;padding-top:8px;font-size:15px;display:flex;justify-content:space-between">
-                <span class="lab">Canxi</span>
-                <span style="font-weight:600;color:${it.calcium === 'CHƯA ĐỦ DỮ LIỆU' ? 'var(--amberInk)' : 'var(--ink)'}">${it.calcium}</span>
+              ${it.rawConv ? `<div class="mono" style="font-size:13px;margin-top:8px;padding:8px;border-radius:8px;background:var(--wash);color:var(--olive)">${formatFormula(it, it.grams)}</div>` : ''}
+              <div class="dash" style="margin-top:8px;padding-top:8px;font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                <span>Natri: ${vn(it.na)} mg · Sắt: ${it.iron || 'CHƯA ĐỦ DỮ LIỆU'}</span>
+                <span>Canxi: ${it.calcium === 'CHƯA ĐỦ DỮ LIỆU' ? '<span class="src-tag src-uoc">CHƯA ĐỦ DỮ LIỆU</span>' : it.calcium}</span>
               </div>
             </div>
           `).join('')}
         </div>
-        <div style="margin-top:16px;display:flex;justify-content:flex-end">
-          <button class="btn" style="color:var(--danger);border:1px solid var(--danger)" onclick="removeMeal('${m.id}')">Xoá bữa này</button>
+        <div style="display:flex;gap:8px;margin-top:16px">
+          <button class="btn btn-gh" style="flex:1;color:var(--danger);border-color:var(--danger)" onclick="deleteSavedMeal('${m.id}')">Xoá bữa này</button>
+          <button class="btn btn-ol" style="flex:1" onclick="closeSheet()">Đóng</button>
         </div>
       `);
     }
 
-    function removeMeal(id) {
-      const removed = state.meals.find((x) => x.id === id);
-      state.meals = state.meals.filter((x) => x.id !== id);
-      closeSheet();
+    function scaleSavedMeal(mealId, factor) {
+      const m = state.meals.find((x) => x.id === mealId);
+      if (!m) return;
+      m.items = m.items.map((it) => ({
+        ...it,
+        grams: Math.round(it.grams * factor),
+        kcal: Math.round(it.kcal * factor),
+        prot: +(it.prot * factor).toFixed(1),
+        carb: +(it.carb * factor).toFixed(1),
+        fat: +(it.fat * factor).toFixed(1),
+        na: Math.round(it.na * factor),
+        src: 'sua'
+      }));
+      m.kcal = m.items.reduce((s, x) => s + x.kcal, 0);
+      m.prot = Math.round(m.items.reduce((s, x) => s + x.prot, 0));
+      m.carb = Math.round(m.items.reduce((s, x) => s + x.carb, 0));
+      m.fat = Math.round(m.items.reduce((s, x) => s + x.fat, 0));
+      m.na = m.items.reduce((s, x) => s + x.na, 0);
+      closeSheet(); render(); openFoodCardSheet(mealId);
+      showToast(`Đã cập nhật khẩu phần ${m.name} (${vn(m.kcal)} kcal)`);
+    }
+
+    function deleteSavedMeal(mealId) {
+      const removed = state.meals.find((x) => x.id === mealId);
+      state.meals = state.meals.filter((x) => x.id !== mealId);
+      closeSheet(); render();
+      showToast(`Đã xoá ${removed.name}`, () => { state.meals.push(removed); render(); });
+    }
+
+    /* ========= Photo AI Flow & Draft Math ========= */
+    function renderRing(eaten, goal) {
+      const left = goal - eaten, r = 56, C = 2 * Math.PI * r, pct = Math.min(1, eaten / goal);
+      return `
+        <div style="position:relative;width:136px;height:136px;flex:none">
+          <svg width="136" height="136" viewBox="0 0 136 136" aria-hidden="true">
+            <circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--track)" stroke-width="11"/>
+            <circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--olive)" stroke-width="11" stroke-linecap="round"
+              stroke-dasharray="${C * pct} ${C}" transform="rotate(-90 68 68)"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+            <div class="tabular" style="font-size:28px;font-weight:600;line-height:1">${vn(Math.abs(left))}</div>
+            <div style="font-size:13px;color:var(--muted)">${left >= 0 ? 'kcal còn lại' : 'kcal vượt'}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBar(label, now, goal, color, onClickAttr) {
+      const pct = Math.min(100, Math.round((now / Math.max(1, goal)) * 100));
+      return `
+        <button ${onClickAttr} style="display:flex;flex-direction:column;gap:4px;width:100%;text-align:left">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+            <span style="font-size:15px;font-weight:600">${label}</span>
+            <span class="mono tabular" style="font-size:13px;color:var(--muted)">${Math.round(now)} / ${goal} g</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+        </button>
+      `;
+    }
+
+    function startPhotoFlow(prefSlot) {
+      state.flow = 'reading'; state.readStep = 0; state.subPage = null;
+      state.draft = {
+        slot: prefSlot || 'BỮA TỐI', day: state.selectedDay,
+        name: 'Cơm tấm sườn nướng (AI đọc)',
+        trayShare: 1, brothShare: 1, sauceChoice: null,
+        parts: LUNCH_PARTS_PRESET.map((p) => ({ ...p, mult: 1 }))
+      };
       render();
-      if (removed) {
-        showToast(`Đã xoá ${removed.name}`, () => {
-          state.meals.push(removed);
-          render();
-        });
+      setTimeout(() => { if (state.flow === 'reading') { state.readStep = 1; render(); } }, 600);
+      setTimeout(() => { if (state.flow === 'reading') { state.readStep = 2; render(); } }, 1200);
+    }
+
+    function calcDraftTotals() {
+      const d = state.draft;
+      if (!d) return { kcal: 0, prot: 0, carb: 0, fat: 0, na: 0 };
+      const sum = d.parts.reduce((acc, p) => {
+        const f = p.mult * d.trayShare;
+        return { kcal: acc.kcal + Math.round(p.kcal * f), prot: acc.prot + p.prot * f, carb: acc.carb + p.carb * f, fat: acc.fat + p.fat * f, na: acc.na + Math.round(p.na * f) };
+      }, { kcal: 0, prot: 0, carb: 0, fat: 0, na: 0 });
+      if (d.sauceChoice !== null) {
+        const o = SAUCE_CHOICE.opts[d.sauceChoice];
+        sum.kcal += Math.round(o.kcal * d.trayShare);
+        sum.prot += o.prot * d.trayShare; sum.carb += o.carb * d.trayShare; sum.fat += o.fat * d.trayShare; sum.na += Math.round(o.na * d.trayShare);
       }
+      return sum;
     }
 
-    function openHelpSheet() {
-      openSheet(`
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <div>
-            <div class="lab">BẢNG TPVN 2007 · VIỆN DINH DƯỠNG</div>
-            <h2 style="font-size:24px;font-weight:600">App tính thế nào?</h2>
-          </div>
-          <button class="btn btn-gh" style="min-height:36px" onclick="closeSheet()">Xong</button>
-        </div>
-        <div style="display:grid;gap:8px;font-size:15px">
-          <div class="card" style="padding:12px">
-            <strong>1. AI chỉ gọi tên &amp; ước lượng gam:</strong> Ảnh gửi qua Gemini Paid đọc 3 lần đồng thuận; toàn bộ kcal và dưỡng chất tra trực tiếp từ <strong>Bảng TPVN 2007</strong>.
-          </div>
-          <div class="card" style="padding:12px">
-            <strong>2. Thành thật khi thiếu số:</strong> Ô nào thiếu trong bảng luôn ghi rõ <strong>CHƯA ĐỦ DỮ LIỆU</strong>, không tự điền 0.
-          </div>
-          <div class="card" style="padding:12px">
-            <strong>3. Ranh giới sử dụng (&ge; 16 tuổi):</strong> Theo dõi ăn uống hằng ngày, không dùng thay thế chẩn đoán y khoa hay cho trẻ dưới 16 tuổi.
-          </div>
-        </div>
-      `);
+    function setDraftMult(idx, m) {
+      state.draft.parts[idx].mult = m;
+      state.draft.parts[idx].src = m === 1 ? LUNCH_PARTS_PRESET[idx].src : 'sua';
+      render();
     }
 
+    function saveReviewedMeal() {
+      const d = state.draft;
+      if (d.sauceChoice === null) { showToast('Còn 1 thành phần cần chọn ("Nước mắm pha")'); return; }
+      const items = d.parts.map((p) => {
+        const gramsShown = Math.round(p.baseGrams * p.mult * d.trayShare);
+        return {
+          name: p.name, grams: gramsShown, kcal: Math.round(p.kcal * p.mult * d.trayShare),
+          prot: +(p.prot * p.mult * d.trayShare).toFixed(1), carb: +(p.carb * p.mult * d.trayShare).toFixed(1),
+          fat: +(p.fat * p.mult * d.trayShare).toFixed(1), na: Math.round(p.na * p.mult * d.trayShare),
+          src: p.src, ref: p.ref, rawConv: p.rawConv, rawFrom: p.rawFrom, calcium: p.calcium, iron: p.iron
+        };
+      });
+      const o = SAUCE_CHOICE.opts[d.sauceChoice];
+      items.push({ name: o.name, grams: Math.round(SAUCE_CHOICE.grams * d.trayShare), kcal: Math.round(o.kcal * d.trayShare), prot: +(o.prot * d.trayShare).toFixed(1), carb: +(o.carb * d.trayShare).toFixed(1), fat: +(o.fat * d.trayShare).toFixed(1), na: Math.round(o.na * d.trayShare), src: 'uoc', ref: 'bạn chọn ở Kết quả', rawConv: null, calcium: 'CHƯA ĐỦ DỮ LIỆU', iron: 'CHƯA ĐỦ DỮ LIỆU' });
+      const added = {
+        id: 'm-' + Date.now(), slot: d.slot, time: '19:15',
+        name: d.name + (d.trayShare < 1 ? ` (phần ${d.trayShare === 0.5 ? '½' : d.trayShare === 0.33 ? '⅓' : '¼'})` : ''),
+        kcal: items.reduce((s, x) => s + x.kcal, 0),
+        prot: Math.round(items.reduce((s, x) => s + x.prot, 0)),
+        carb: Math.round(items.reduce((s, x) => s + x.carb, 0)),
+        fat: Math.round(items.reduce((s, x) => s + x.fat, 0)),
+        na: items.reduce((s, x) => s + x.na, 0), sfa: 6.2, sugar: 4, fe: 2.0, items
+      };
+      state.meals.push(added); state.flow = 'idle'; state.draft = null; state.tab = 'today'; render();
+      showToast(`Đã lưu ${added.name} (${vn(added.kcal)} kcal)`, () => { state.meals = state.meals.filter((x) => x.id !== added.id); render(); });
+    }
+
+    function addQuickMeal(name, slotOverride) {
+      if (name === 'Như hôm qua') {
+        const clone = { ...JSON.parse(JSON.stringify(state.meals[0])), id: 'm-' + Date.now(), slot: slotOverride || 'BỮA CHIỀU', time: '15:40', name: 'Phở bò (như hôm qua)' };
+        state.meals.push(clone); render();
+        showToast(`Đã thêm ${clone.name} (${vn(clone.kcal)} kcal)`, () => { state.meals = state.meals.filter((x) => x.id !== clone.id); render(); });
+        return;
+      }
+      const q = QUICK_FOODS.find((x) => x.name === name) || QUICK_FOODS[0];
+      const added = {
+        id: 'm-' + Date.now(), slot: slotOverride || q.slot, time: '15:30', name: q.name,
+        kcal: q.kcal, prot: q.prot, carb: q.carb, fat: q.fat, na: q.na, sfa: q.sfa, sugar: q.sugar, fe: q.fe,
+        items: [{ name: q.name, grams: 150, kcal: q.kcal, prot: q.prot, carb: q.carb, fat: q.fat, na: q.na, src: 'bang', ref: q.ref, rawConv: null, calcium: 'CHƯA ĐỦ DỮ LIỆU', iron: `${q.fe} mg` }]
+      };
+      state.meals.push(added); render();
+      showToast(`Đã thêm ${q.name} (+${q.kcal} kcal)`, () => { state.meals = state.meals.filter((x) => x.id !== added.id); render(); });
+    }
+
+    function logPlanItem(planId) {
+      const p = state.todayPlan.find((x) => x.id === planId);
+      if (!p || p.logged) return;
+      p.logged = true;
+      state.meals.push({
+        id: 'm-' + Date.now(), slot: p.slot, time: '19:30', name: p.name + ' (từ thực đơn)',
+        kcal: p.kcal, prot: p.prot, carb: p.carb, fat: p.fat, na: 620, sfa: 3.0, sugar: 3, fe: 1.5,
+        items: [{ name: p.name, grams: 300, kcal: p.kcal, prot: p.prot, carb: p.carb, fat: p.fat, na: 620, src: 'bang', ref: 'Theo thực đơn đã duyệt', rawConv: null, calcium: '85 mg', iron: '1,5 mg' }]
+      });
+      render();
+      showToast(`Đã ghi "${p.name}" vào ${p.slot}`);
+    }
+
+    function logPackagedFood() {
+      const f = state.packagedForm;
+      const g = Math.max(10, Number(f.grams) || 100);
+      const scale = g / 100;
+      const added = {
+        id: 'm-' + Date.now(), slot: f.slot || 'BỮA PHỤ', time: '16:10',
+        name: `${f.name} (${g} g)`, kcal: Math.round(f.kcal100 * scale),
+        prot: Math.round(f.prot100 * scale), carb: Math.round(f.carb100 * scale), fat: Math.round(f.fat100 * scale),
+        na: Math.round(f.na100 * scale), sfa: 1.2, sugar: 6, fe: 0.4,
+        items: [{ name: f.name, grams: g, kcal: Math.round(f.kcal100 * scale), prot: +(f.prot100 * scale).toFixed(1), carb: +(f.carb100 * scale).toFixed(1), fat: +(f.fat100 * scale).toFixed(1), na: Math.round(f.na100 * scale), src: 'nhan', ref: `Mã ${f.code} · Theo nhãn SP`, rawConv: null, calcium: 'CHƯA ĐỦ DỮ LIỆU', iron: 'CHƯA ĐỦ DỮ LIỆU' }]
+      };
+      state.meals.push(added); state.tab = 'today'; render();
+      showToast(`Đã lưu đồ đóng gói (+${added.kcal} kcal)`, () => { state.meals = state.meals.filter((x) => x.id !== added.id); render(); });
+    }
+
+    function logRecipeServing(recId) {
+      const r = state.recipes.find((x) => x.id === recId);
+      if (!r) return;
+      const kcal = Math.round(r.totalKcal / r.servings), prot = Math.round(r.totalProt / r.servings), carb = Math.round(r.totalCarb / r.servings), fat = Math.round(r.totalFat / r.servings);
+      state.meals.push({
+        id: 'm-' + Date.now(), slot: 'BỮA TỐI', time: '19:20', name: `${r.name} (1/${r.servings} phần)`,
+        kcal, prot, carb, fat, na: 540, sfa: 2.8, sugar: 3, fe: 1.4,
+        items: [{ name: r.name, grams: 240, kcal, prot, carb, fat, na: 540, src: 'bang', ref: `Công thức ${r.servings} phần ăn`, rawConv: null, calcium: '42 mg', iron: '1,4 mg' }]
+      });
+      state.tab = 'today'; render();
+      showToast(`Đã ghi 1 phần "${r.name}" (+${kcal} kcal)`);
+    }
+
+    /* ========= Sub-Pages: Activity, Workout, Live Workout, Plan, Supplements, Report, Onboarding ========= */
+    function renderSubPage(tgt) {
+      const backBtn = `<button class="btn btn-gh" style="min-height:36px" onclick="openSubPage(null)">← Quay lại Hôm nay</button>`;
+
+      if (state.subPage === 'activity') {
+        const pal = diaryPAL();
+        return `
+          <div style="max-width:680px;margin:0 auto;display:grid;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">${backBtn}<span class="lab">COMPENDIUM · PAL ${fmt1(pal)}</span></div>
+            <h1 style="font-size:28px;font-weight:600">Nhật ký vận động hôm nay</h1>
+            <div class="card" style="padding:16px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+                <div><div class="lab">TIÊU HAO TÍNH TỪ NHẬT KÝ</div><div class="tabular" style="font-size:28px;font-weight:600">${vn(tgt.tdee)} kcal/ngày</div></div>
+                <span class="src-tag src-bang">BMR ${vn(tgt.bmr)} × PAL ${fmt1(pal)}</span>
+              </div>
+            </div>
+            <div style="display:grid;gap:8px">
+              ${COMPENDIUM_ACTS.map((a) => {
+                const min = state.activityDiaryMin[a.id] || 0;
+                return `
+                  <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <div>
+                      <div class="lab">${a.group} · PAR ${fmt1(a.par)}</div>
+                      <strong>${a.name}</strong>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <button class="chip" onclick="state.activityDiaryMin['${a.id}']=Math.max(0,(state.activityDiaryMin['${a.id}']||0)-15);render()">−15p</button>
+                      <span class="tabular" style="min-width:64px;text-align:center;font-weight:600">${min} phút</span>
+                      <button class="chip chip-on" onclick="state.activityDiaryMin['${a.id}']=(state.activityDiaryMin['${a.id}']||0)+15;render()">+15p</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.subPage === 'workout' || state.subPage === 'live') {
+        const lw = state.liveWorkout;
+        return `
+          <div style="max-width:680px;margin:0 auto;display:grid;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">${backBtn}<span class="lab">TẬP TẠ &amp; CARDIO · WORKOUT SYNC</span></div>
+            <h1 style="font-size:28px;font-weight:600">${state.subPage === 'live' ? 'Buổi tập trực tiếp' : 'Tập luyện &amp; Bạn bè'}</h1>
+            <div class="card" style="padding:16px;background:var(--wash);border-color:var(--olive);display:grid;gap:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+                <div>
+                  <div class="lab" style="color:var(--olive)">TẬP TRỰC TIẾP · ĐẾM HIỆP &amp; NGHỈ</div>
+                  <div style="font-size:20px;font-weight:600">${lw.exercise} · ${lw.weight} kg × ${lw.reps} lần (Đã xong ${lw.setsDone} hiệp)</div>
+                </div>
+                <button class="btn btn-cam" onclick="state.liveWorkout.setsDone++;render();showToast('Đã ghi hiệp mới! Nghỉ 90 giây')">+ Hoàn thành 1 hiệp</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="chip" onclick="state.liveWorkout.weight+=5;render()">+5 kg mức tạ</button>
+                <button class="chip" onclick="state.workouts.unshift({id:'w-'+Date.now(),date:'26/12',title:state.liveWorkout.exercise+' · '+state.liveWorkout.setsDone+' hiệp',kcal:180,sets:state.liveWorkout.setsDone+'×'+state.liveWorkout.reps+' ('+state.liveWorkout.weight+' kg)',rpe:7,cheers:['🔥 Vừa lưu']});render();showToast('Đã lưu buổi tập (+180 kcal tiêu hao)')">Lưu buổi tập</button>
+              </div>
+            </div>
+            <div class="lab" style="margin-top:8px">LỊCH SỬ BUỔI TẬP &amp; CỔ VŨ TỪ BẠN TẬP</div>
+            ${state.workouts.map((w) => `
+              <div class="card" style="padding:12px;display:grid;gap:4px">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+                  <strong>${w.title}</strong>
+                  <span class="tabular" style="color:var(--olive);font-weight:600">${w.kcal} kcal · RPE ${w.rpe}</span>
+                </div>
+                <div style="font-size:15px;color:var(--muted)">${w.date} · ${w.sets}</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">${w.cheers.map((c) => `<span class="src-tag src-bang">${c}</span>`).join('')}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (state.subPage === 'supplements') {
+        const sKcal = sumSupps('kcal'), sProt = sumSupps('prot');
+        return `
+          <div style="max-width:620px;margin:0 auto;display:grid;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">${backBtn}<span class="lab">CỘNG THẲNG VÀO HÔM NAY</span></div>
+            <h1 style="font-size:28px;font-weight:600">Thực phẩm bổ sung hôm nay</h1>
+            <div class="card" style="padding:16px">
+              <div class="lab">ĐÃ CỘNG HÔM NAY</div>
+              <div class="tabular" style="font-size:24px;font-weight:600;margin-top:4px">+${sKcal} kcal · +${sProt} g đạm</div>
+            </div>
+            <div style="display:grid;gap:8px">
+              ${state.supplements.map((s) => `
+                <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+                  <div>
+                    <strong>${s.name}</strong>
+                    <div style="font-size:15px;color:var(--muted)">${s.serving} · ${s.kcal} kcal · ${s.prot}P / ${s.carb}C / ${s.fat}F</div>
+                  </div>
+                  <button class="chip ${s.takenToday ? 'chip-on' : ''}" onclick="const x=state.supplements.find(i=>i.id==='${s.id}');x.takenToday=!x.takenToday;render();showToast(x.takenToday?'Đã đánh dấu dùng '+x.name:'Đã bỏ đánh dấu')">
+                    ${s.takenToday ? '✓ Đã dùng' : 'Đánh dấu'}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.subPage === 'plan') {
+        return `
+          <div style="max-width:620px;margin:0 auto;display:grid;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">${backBtn}<span class="lab">KẾ HOẠCH THỰC ĐƠN · HANDWRITING AI</span></div>
+            <h1 style="font-size:28px;font-weight:600">Thực đơn hôm nay</h1>
+            <div class="card" style="padding:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+              <div><strong>Đọc thực đơn viết tay / PDF</strong><div style="font-size:15px;color:var(--muted)">Tự động tách bữa ăn từ ảnh ghi tay của chuyên gia</div></div>
+              <button class="btn btn-gh" onclick="showToast('Đã quét thực đơn viết tay: khớp 2 bữa hôm nay')">Thử đọc đơn tay</button>
+            </div>
+            ${state.todayPlan.map((p) => `
+              <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                <div>
+                  <div class="lab">${p.slot} · ${p.kcal} KCAL</div>
+                  <strong>${p.name}</strong>
+                  <div style="font-size:15px;color:var(--muted)">${p.prot}P / ${p.carb}C / ${p.fat}F</div>
+                </div>
+                <button class="btn ${p.logged ? 'btn-gh' : 'btn-ol'}" ${p.logged ? 'disabled' : ''} onclick="logPlanItem('${p.id}')">
+                  ${p.logged ? '✓ Đã ghi hôm nay' : 'Ghi 1 chạm'}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (state.subPage === 'report') {
+        return `
+          <div style="max-width:680px;margin:0 auto;display:grid;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">${backBtn}<span class="lab">BÁO CÁO TUẦN · IN / PDF</span></div>
+            <h1 style="font-size:28px;font-weight:600">Báo cáo dinh dưỡng 7 ngày</h1>
+            <div class="card" style="padding:16px;display:grid;gap:12px">
+              <div class="lab">TỔNG KẾT TỪ ${FOOD_TABLES[state.foodTable]}</div>
+              <div class="grid-3">
+                <div class="card" style="padding:12px"><div class="lab">TB ĂN VÀO</div><div class="tabular" style="font-weight:600">1.765 kcal</div></div>
+                <div class="card" style="padding:12px"><div class="lab">TB ĐỐT RA</div><div class="tabular" style="font-weight:600">${vn(tgt.tdee)} kcal</div></div>
+                <div class="card" style="padding:12px"><div class="lab">CHÊNH LỆCH</div><div class="tabular" style="font-weight:600;color:var(--olive)">${vn(1765 - tgt.tdee)} kcal</div></div>
+              </div>
+              <div class="dash"></div>
+              <div style="font-size:15px;color:var(--muted)">Đủ dữ liệu 6/7 ngày. Natri trung bình 2.340 mg/ngày (cao hơn ngưỡng 2.000 mg). Canxi &amp; Sắt đạt 32–65% nhu cầu; Vitamin D ghi nhận CHƯA ĐỦ DỮ LIỆU.</div>
+              <button class="btn btn-ol" onclick="window.print()">In / Lưu báo cáo PDF</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.subPage === 'onboarding') {
+        const steps = ['Mức hiểu biết', 'Thông số cơ thể', 'Mức vận động', 'Mục tiêu cân nặng'];
+        return `
+          <div style="max-width:560px;margin:0 auto;display:grid;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">${backBtn}<span class="lab">ONBOARDING · BƯỚC ${state.tourStep + 1}/4</span></div>
+            <h1 style="font-size:28px;font-weight:600">${steps[state.tourStep]}</h1>
+            <div class="card" style="padding:16px;display:grid;gap:12px">
+              ${state.tourStep === 0 ? `
+                ${[['beginner', 'Mới bắt đầu', 'Giải thích rõ từng chỉ số kcal, đạm, muối và mẹo mỗi ngày.'], ['familiar', 'Đã quen theo dõi', 'Cân bằng giữa vòng năng lượng và bảng thành phần.'], ['expert', 'Chuyên sâu', 'Hiện tỉ lệ 4/4/9 kcal mỗi gam và chi tiết BMR × PAL.']].map(([k, t, d]) => `
+                  <button class="card" onclick="state.knowledgeLevel='${k}';render()" style="padding:12px;text-align:left;border-color:${state.knowledgeLevel === k ? 'var(--olive)' : 'var(--line)'};background:${state.knowledgeLevel === k ? 'var(--wash)' : 'var(--card)'}">
+                    <strong>${t}</strong><div style="font-size:15px;color:var(--muted)">${d}</div>
+                  </button>
+                `).join('')}
+              ` : state.tourStep === 1 ? `
+                <div class="grid-2">
+                  <label><div>Tuổi</div><input class="field" type="number" value="${state.profile.age}" oninput="state.profile.age=Number(this.value)||30"/></label>
+                  <label><div>Giới tính</div><select class="field" onchange="state.profile.gender=this.value"><option value="female" ${state.profile.gender === 'female' ? 'selected' : ''}>Nữ</option><option value="male" ${state.profile.gender === 'male' ? 'selected' : ''}>Nam</option></select></label>
+                  <label><div>Chiều cao (cm)</div><input class="field" type="number" value="${state.profile.heightCm}" oninput="state.profile.heightCm=Number(this.value)||160"/></label>
+                  <label><div>Cân nặng (kg)</div><input class="field" type="number" step="0.1" value="${state.profile.weightKg}" oninput="state.profile.weightKg=Number(this.value)||60"/></label>
+                </div>
+              ` : state.tourStep === 2 ? `
+                ${Object.entries(ACT_LABEL).map(([k, lbl]) => `
+                  <button class="chip ${state.profile.activity === k ? 'chip-on' : ''}" style="justify-content:flex-start" onclick="state.profile.activity='${k}';render()">${lbl}</button>
+                `).join('')}
+              ` : `
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  ${[['lose', 'Giảm cân an toàn'], ['keep', 'Giữ cân'], ['gain', 'Tăng cân']].map(([k, lbl]) => `
+                    <button class="chip ${state.profile.goalType === k ? 'chip-on' : ''}" onclick="state.profile.goalType='${k}';render()">${lbl}</button>
+                  `).join('')}
+                </div>
+                <div style="font-size:15px;color:var(--muted)">Mục tiêu tính được: <strong>${vn(tgt.computedKcal)} kcal/ngày</strong> (Henry 2005 × PAL).</div>
+              `}
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-gh" style="flex:1" onclick="state.tourStep=Math.max(0,state.tourStep-1);render()">Quay lại</button>
+                <button class="btn btn-ol" style="flex:1" onclick="if(state.tourStep<3){state.tourStep++;render();}else{state.subPage=null;render();showToast('Đã hoàn tất Onboarding & tính BMR/TDEE mới!');}">
+                  ${state.tourStep < 3 ? 'Tiếp tục' : 'Hoàn tất'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    /* ========= Consumer Views ========= */
     function renderConsumer() {
+      const tgt = computeTargets();
       const eatenKcal = sumMeals('kcal');
       const eatenProt = sumMeals('prot');
       const eatenCarb = sumMeals('carb');
@@ -883,8 +1122,10 @@
 
       let content = '';
 
-      if (state.flow === 'reading') {
-        const steps = ['Đã nhận ra: Cơm tấm sườn', 'Đang ước lượng số gam', 'Tra Bảng TPVN 2007'];
+      if (state.subPage) {
+        content = renderSubPage(tgt);
+      } else if (state.flow === 'reading') {
+        const steps = ['Đã nhận ra: Cơm tấm sườn', 'Đang ước lượng số gam & quy đổi sống/chín', `Tra ${FOOD_TABLES[state.foodTable]}`];
         content = `
           <div style="max-width:440px;margin:0 auto;display:grid;gap:12px">
             <div style="display:flex;justify-content:space-between;align-items:center">
@@ -901,7 +1142,7 @@
               `).join('')}
             </div>
             <div class="card" style="padding:12px 16px;background:var(--wash);border-color:var(--sage);font-size:15px">
-              Ảnh đã lên máy chủ. Bạn có thể rời màn hình, kết quả vẫn được giữ lại.
+              Ảnh đã lên máy chủ (analysisJob). Bạn có thể rời màn hình, kết quả vẫn được giữ lại.
             </div>
             <div style="display:flex;gap:8px">
               <button class="btn btn-gh" style="flex:1" onclick="state.queued=true;state.flow='idle';render()">Về màn hình Hôm nay</button>
@@ -914,13 +1155,17 @@
         const tot = calcDraftTotals();
         const naChoice = d.sauceChoice;
         content = `
-          <div style="max-width:540px;margin:0 auto;display:grid;gap:12px">
-            <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="max-width:560px;margin:0 auto;display:grid;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
               <div>
-                <div class="lab">KẾT QUẢ · ${d.slot} · BẢNG TPVN 2007</div>
+                <div class="lab">KẾT QUẢ · ${d.slot} · ${FOOD_TABLES[state.foodTable]}</div>
                 <h2 style="font-size:24px;font-weight:600">${d.name}</h2>
               </div>
               <button class="btn btn-gh" style="min-height:36px" onclick="state.flow='idle';render()">Huỷ</button>
+            </div>
+
+            <div class="chiprow">
+              ${SLOTS.map((s) => `<button class="chip ${d.slot === s ? 'chip-on' : ''}" onclick="state.draft.slot='${s}';render()">${s}</button>`).join('')}
             </div>
 
             <div class="card" style="padding:16px">
@@ -991,7 +1236,39 @@
           </div>
         `;
       } else if (state.tab === 'today') {
-        const naOverPct = Math.max(0, Math.round(((eatenNa - GOAL.na) / GOAL.na) * 100));
+        const naOverPct = Math.max(0, Math.round(((eatenNa - tgt.na) / tgt.na) * 100));
+        const suppDone = state.supplements.filter((s) => s.takenToday).length;
+        const totMacroKcal = Math.max(1, eatenProt * 4 + eatenCarb * 4 + eatenFat * 9);
+        const showDetails = !state.easyMode || state.easyExpanded;
+
+        const extrasBlock = `
+          <div style="display:grid;gap:8px;margin-top:8px">
+            <div class="lab">VẬN ĐỘNG &amp; BỔ SUNG</div>
+            <div class="grid-2">
+              <button class="card" onclick="openSubPage('activity')" style="padding:12px;text-align:left">
+                <div class="lab">VẬN ĐỘNG</div>
+                <strong style="margin-top:4px;display:block">Nhật ký PAL ${fmt1(tgt.pal)}</strong>
+                <div style="font-size:15px;color:var(--muted)">Tiêu hao ${vn(tgt.tdee)} kcal</div>
+              </button>
+              <button class="card" onclick="openSubPage('workout')" style="padding:12px;text-align:left">
+                <div class="lab">TẬP TẠ · WORKOUT</div>
+                <strong style="margin-top:4px;display:block">${state.workouts.length} buổi đã ghi</strong>
+                <div style="font-size:15px;color:var(--muted)">Mở tập trực tiếp</div>
+              </button>
+              <button class="card" onclick="openSubPage('plan')" style="padding:12px;text-align:left">
+                <div class="lab">THỰC ĐƠN</div>
+                <strong style="margin-top:4px;display:block">${state.todayPlan.filter((x) => !x.logged).length} bữa chờ ghi</strong>
+                <div style="font-size:15px;color:var(--muted)">Ghi 1 chạm từ thực đơn</div>
+              </button>
+              <button class="card" onclick="openSubPage('supplements')" style="padding:12px;text-align:left">
+                <div class="lab">BỔ SUNG</div>
+                <strong style="margin-top:4px;display:block">Đã dùng ${suppDone}/${state.supplements.length}</strong>
+                <div style="font-size:15px;color:var(--olive)">+${sumSupps('kcal')} kcal · +${sumSupps('prot')} g đạm</div>
+              </button>
+            </div>
+          </div>
+        `;
+
         content = `
           <div class="mob-head">
             <div>
@@ -1002,121 +1279,244 @@
           </div>
           <div class="desk-head">
             <div>
-              <div class="mono" style="font-size:13px;letter-spacing:0.06em;color:var(--muted)">THỨ BẢY · 26/12 · BẢNG TPVN 2007 · VIỆN DINH DƯỠNG</div>
+              <div class="mono" style="font-size:13px;letter-spacing:0.06em;color:var(--muted)">THỨ BẢY · 26/12 · ${FOOD_TABLES[state.foodTable]}</div>
               <h1 style="font-size:34px;font-weight:600;margin-top:4px">Hôm nay</h1>
             </div>
-            <button class="btn btn-gh" onclick="openHelpSheet()">Cách app tính</button>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-gh" onclick="openTourMenuSheet()">Hướng dẫn</button>
+              <button class="btn btn-gh" onclick="openHelpSheet()">Cách app tính</button>
+            </div>
           </div>
 
           <div class="dash-grid">
             <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0">
               <div class="card" style="padding:16px;display:flex;gap:16px;align-items:center">
-                ${renderRing(eatenKcal, GOAL.kcal)}
+                ${renderRing(eatenKcal, tgt.kcal)}
                 <div style="flex:1;display:flex;flex-direction:column;gap:12px;min-width:0">
-                  <div class="mono tabular" style="font-size:13px;letter-spacing:0.06em;color:var(--muted)">${vn(eatenKcal)} / ${vn(GOAL.kcal)} KCAL</div>
-                  ${renderBar('Đạm', eatenProt, GOAL.prot, 'var(--mProt)', `onclick="state.selectedNutrient='prot';setTab('insights')"`)}
-                  ${renderBar('Tinh bột', eatenCarb, GOAL.carb, 'var(--mCarb)', `onclick="state.selectedNutrient='carb';setTab('insights')"`)}
-                  ${renderBar('Chất béo', eatenFat, GOAL.fat, 'var(--mFat)', `onclick="state.selectedNutrient='fat';setTab('insights')"`)}
+                  <div class="mono tabular" style="font-size:13px;letter-spacing:0.06em;color:var(--muted)">${vn(eatenKcal)} / ${vn(tgt.kcal)} KCAL</div>
+                  ${renderBar('Đạm', eatenProt, tgt.prot, 'var(--mProt)', `onclick="state.selectedNutrient='prot';setTab('insights')"`)}
+                  ${renderBar('Tinh bột', eatenCarb, tgt.carb, 'var(--mCarb)', `onclick="state.selectedNutrient='carb';setTab('insights')"`)}
+                  ${renderBar('Chất béo', eatenFat, tgt.fat, 'var(--mFat)', `onclick="state.selectedNutrient='fat';setTab('insights')"`)}
                 </div>
               </div>
 
-              <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
-                <span class="lab">Natri hôm nay</span>
-                <span class="tabular" style="font-size:15px;font-weight:600">${vn(eatenNa)} / ${vn(GOAL.na)} mg ${eatenNa > GOAL.na ? `· vượt ${naOverPct}%` : ''}</span>
-              </div>
+              ${state.knowledgeLevel === 'expert' ? `
+                <div class="card" style="padding:12px 16px;font-size:13px;color:var(--muted)">
+                  Năng lượng từ đạm ${Math.round((eatenProt * 400) / totMacroKcal)}% · tinh bột ${Math.round((eatenCarb * 400) / totMacroKcal)}% · chất béo ${Math.round((eatenFat * 900) / totMacroKcal)}% (4/4/9 kcal/g)
+                </div>
+              ` : state.knowledgeLevel === 'beginner' ? `
+                <div class="card" style="padding:12px 16px;background:var(--wash);border-color:var(--sage);font-size:15px">
+                  <strong>Mẹo hôm nay:</strong> Chọn món quen hoặc giảm nửa phần nước dùng giúp giữ natri trong ngưỡng.
+                </div>
+              ` : ''}
 
-              <div class="card" style="padding:12px 16px;border-left:4px solid var(--sage)">
-                <div class="lab" style="color:var(--olive)">Lời nhắn · ThS. Lan</div>
-                <div style="font-size:15px;margin-top:4px">Thêm rau xanh vào bữa trưa nhé.</div>
-              </div>
+              ${showDetails ? `
+                <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span class="lab">Tiêu hao hôm nay</span>
+                  <span class="tabular" style="font-size:15px;font-weight:600">${vn(tgt.tdee)} kcal (BMR ${vn(tgt.bmr)} × PAL ${fmt1(tgt.pal)})</span>
+                </div>
+                <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+                  <span class="lab">Natri hôm nay</span>
+                  <span class="tabular" style="font-size:15px;font-weight:600">${vn(eatenNa)} / ${vn(tgt.na)} mg ${eatenNa > tgt.na ? `· vượt ${naOverPct}%` : ''}</span>
+                </div>
+              ` : ''}
+
+              ${state.sharePro && state.expertTarget.enabled ? `
+                <div class="card" style="padding:12px 16px;border-left:4px solid var(--sage)">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                    <div class="lab" style="color:var(--olive)">Lời nhắn · ${state.expertTarget.nutritionist}</div>
+                    ${state.expertUnread ? `<button class="src-tag src-bang" onclick="state.expertUnread=false;render()">Đánh dấu đã đọc</button>` : `<span class="lab">ĐÃ XEM</span>`}
+                  </div>
+                  <div style="font-size:15px;margin-top:4px">${state.expertTarget.note}</div>
+                </div>
+              ` : ''}
+
+              ${state.petEnabled ? `
+                <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+                  <div>
+                    <div class="lab">THÚ CƯNG ĐỒNG HÀNH · ${state.petKind}</div>
+                    <div style="font-size:15px;color:var(--muted)">Đã ghi ${state.meals.length} bữa hôm nay — ${state.petKind} đang rất vui!</div>
+                  </div>
+                  <button class="chip chip-on" onclick="showToast('${state.petKind} vừa được thưởng thêm năng lượng xanh!')">Cổ vũ</button>
+                </div>
+              ` : ''}
 
               <div style="display:flex;gap:8px">
                 <button class="btn btn-cam" style="flex:1" onclick="startPhotoFlow()">${I.cam}<span>Chụp món</span></button>
                 <button class="btn btn-gh" onclick="setTab('manual')">Nhập tay</button>
+                ${!state.easyMode ? `<button class="ico" onclick="openVoiceLogModal()" aria-label="Ghi bằng giọng nói">${I.mic}</button>` : ''}
               </div>
 
-              <div>
-                <div class="lab">Ghi nhanh · đầu giờ chiều</div>
-                <div class="chiprow">
-                  ${['Như hôm qua', 'Cà phê sữa đá', 'Bánh mì trứng', 'Cá kho tộ & cơm'].map((q) => `
-                    <button class="chip" onclick="addQuickMeal('${q}')">${q}</button>
-                  `).join('')}
+              ${!state.easyMode ? `
+                <div>
+                  <div class="lab">Ghi nhanh · Món quen &amp; Đồ uống</div>
+                  <div class="chiprow">
+                    ${['Như hôm qua', 'Cà phê sữa đá', 'Bánh mì trứng', 'Sữa chua không đường', 'Trà đá không đường'].map((q) => `
+                      <button class="chip" onclick="addQuickMeal('${q}')">${q}</button>
+                    `).join('')}
+                  </div>
                 </div>
-              </div>
+              ` : ''}
             </div>
 
             <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0">
               <div style="display:flex;justify-content:space-between;align-items:baseline">
-                <span class="lab">Bữa ăn (${state.meals.length})</span>
+                <span class="lab">Bữa ăn theo khung (${state.meals.length})</span>
                 <span class="mono tabular" style="font-size:13px;color:var(--muted)">${vn(eatenKcal)} KCAL</span>
               </div>
+
               <div style="display:grid;gap:8px">
-                ${state.meals.map((m) => `
-                  <button class="card" onclick="openFoodCardSheet('${m.id}')" style="padding:12px;display:flex;gap:12px;align-items:center;text-align:left;width:100%">
-                    <div class="ph" style="width:44px;height:44px;flex:none;border-radius:12px">${I.bowl}</div>
-                    <div style="flex:1;min-width:0">
-                      <div class="mono" style="font-size:13px;letter-spacing:0.05em;color:var(--muted)">${m.slot} · ${m.time}</div>
-                      <div style="font-size:17px;font-weight:600;margin-top:2px">${m.name}</div>
+                ${SLOTS.map((slot) => {
+                  const slotMeals = state.meals.filter((m) => m.slot === slot);
+                  const slotKcal = slotMeals.reduce((s, m) => s + m.kcal, 0);
+                  return `
+                    <div class="card" style="padding:12px;display:grid;gap:8px">
+                      <div style="display:flex;justify-content:space-between;align-items:center">
+                        <span class="lab">${slot} ${slotMeals.length ? `· ${vn(slotKcal)} KCAL` : ''}</span>
+                        <button class="chip" style="min-height:36px;padding:0 12px" onclick="openFamiliarSheet('${slot}')">+ Thêm</button>
+                      </div>
+                      ${slotMeals.length ? slotMeals.map((m) => `
+                        <button onclick="openFoodCardSheet('${m.id}')" style="display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:8px;border-radius:12px;background:var(--paper);border:1px solid var(--line)">
+                          <div class="ph" style="width:40px;height:40px;flex:none;border-radius:12px">${I.bowl}</div>
+                          <div style="flex:1;min-width:0">
+                            <div style="font-size:15px;font-weight:600">${m.name}</div>
+                            <div style="font-size:13px;color:var(--muted)">${m.time} · ${m.prot}P / ${m.carb}C / ${m.fat}F</div>
+                          </div>
+                          <div class="tabular" style="font-size:17px;font-weight:600">${vn(m.kcal)}</div>
+                        </button>
+                      `).join('') : `<div style="font-size:15px;color:var(--muted)">Chưa có món ở ${slot.toLowerCase()}</div>`}
                     </div>
-                    <div style="text-align:right">
-                      <div class="tabular" style="font-size:17px;font-weight:600">${vn(m.kcal)}</div>
-                      <div style="font-size:13px;color:var(--muted)">kcal</div>
-                    </div>
-                  </button>
-                `).join('')}
+                  `;
+                }).join('')}
                 ${state.queued ? `
                   <div class="card" style="padding:12px;display:flex;gap:12px;align-items:center">
                     <div class="ph" style="width:44px;height:44px;flex:none;border-radius:12px"></div>
-                    <div style="flex:1">
-                      <div class="lab">BỮA TỐI · ĐANG ĐỌC</div>
-                      <div style="font-size:15px;color:var(--muted)">Giữ chỗ — bấm Xem kết quả khi xong</div>
-                    </div>
+                    <div style="flex:1"><div class="lab">BỮA TỐI · ĐANG ĐỌC</div><div style="font-size:15px;color:var(--muted)">Giữ chỗ — bấm Mở khi sẵn sàng</div></div>
                     <button class="btn btn-ol" style="min-height:36px;padding:0 12px" onclick="state.queued=false;state.flow='review';render()">Mở</button>
                   </div>
                 ` : ''}
               </div>
-              <button class="btn btn-gh" style="width:100%;border-radius:12px" onclick="setTab('manual')">+ Thêm bữa tối</button>
+
+              ${showDetails ? extrasBlock : ''}
+
+              ${state.easyMode ? `
+                <button class="btn btn-gh" style="width:100%;border-radius:12px" onclick="state.easyExpanded=!state.easyExpanded;render()">
+                  ${state.easyExpanded ? 'Thu gọn' : 'Xem thêm (Vận động · Thực đơn · Bổ sung)'}
+                </button>
+                <button class="btn" style="width:100%;color:var(--olive)" onclick="state.easyMode=false;render()">Tắt chế độ dễ dùng, về màn hình đầy đủ</button>
+              ` : `
+                <button style="text-align:center;font-size:15px;color:var(--olive);padding:8px" onclick="state.easyMode=true;render()">Màn hình nhiều thứ quá? Bật chế độ dễ dùng</button>
+              `}
             </div>
           </div>
         `;
       } else if (state.tab === 'manual') {
+        const f = state.packagedForm;
         content = `
-          <div style="max-width:520px;margin:0 auto;display:grid;gap:12px">
-            <div class="lab">NHẬP TAY &amp; MÓN QUEN · BẢNG TPVN 2007</div>
-            <h1 style="font-size:28px;font-weight:600">Thêm món không cần ảnh</h1>
-            <div class="card" style="padding:16px;display:grid;gap:12px">
-              <div class="lab">MÓN QUEN 1 CHẠM (0 AI)</div>
-              ${QUICK_FOODS.map((q) => `
-                <button class="card" onclick="addQuickMeal('${q.name}')" style="padding:12px;display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%">
-                  <div>
-                    <div style="font-weight:600">${q.name}</div>
-                    <div style="font-size:15px;color:var(--muted)">${q.ref} · ${q.prot}P / ${q.carb}C / ${q.fat}F</div>
-                  </div>
-                  <span class="tabular" style="font-weight:600;color:var(--olive)">+${q.kcal} kcal</span>
-                </button>
-              `).join('')}
+          <div style="max-width:600px;margin:0 auto;display:grid;gap:12px">
+            <div class="lab">GHI NHẬT KÝ KHÔNG DÙNG ẢNH · ĐÓNG GÓI · CÔNG THỨC</div>
+            <h1 style="font-size:28px;font-weight:600">Thêm món, đồ đóng gói &amp; công thức</h1>
+            <div class="btog" role="group">
+              <button class="${state.manualTab === 'quick' ? 'on' : ''}" onclick="state.manualTab='quick';render()">Món quen (0 AI)</button>
+              <button class="${state.manualTab === 'packaged' ? 'on' : ''}" onclick="state.manualTab='packaged';render()">Đồ đóng gói / Mã vạch</button>
+              <button class="${state.manualTab === 'recipes' ? 'on' : ''}" onclick="state.manualTab='recipes';render()">Công thức nấu</button>
             </div>
+
+            ${state.manualTab === 'quick' ? `
+              <div class="card" style="padding:16px;display:grid;gap:8px">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div class="lab">CHẠM ĐỂ THÊM NGAY</div>
+                  <button class="chip" onclick="openVoiceLogModal()">${I.mic}<span>Giọng nói</span></button>
+                </div>
+                ${QUICK_FOODS.map((q) => `
+                  <button class="card" onclick="addQuickMeal('${q.name}')" style="padding:12px;display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%">
+                    <div>
+                      <div style="font-weight:600">${q.name}</div>
+                      <div style="font-size:15px;color:var(--muted)">${q.ref} · ${q.prot}P / ${q.carb}C / ${q.fat}F</div>
+                    </div>
+                    <span class="tabular" style="font-weight:600;color:var(--olive)">+${q.kcal} kcal</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : state.manualTab === 'packaged' ? `
+              <div class="card" style="padding:16px;display:grid;gap:12px">
+                <div class="lab">QUÉT MÃ VẠCH (OPEN FOOD FACTS) HOẶC NHẬP NHÃN</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  ${Object.entries(PACKAGED_DB).map(([code, item]) => `
+                    <button class="chip ${f.code === code ? 'chip-on' : ''}" onclick="const p=PACKAGED_DB['${code}'];state.packagedForm={code:'${code}',name:p.name,grams:p.defaultG,kcal100:p.per100.kcal,prot100:p.per100.prot,carb100:p.per100.carb,fat100:p.per100.fat,na100:p.per100.na,slot:'BỮA PHỤ'};render()">${code}</button>
+                  `).join('')}
+                </div>
+                <label><div>Tên sản phẩm</div><input class="field" value="${f.name}" oninput="state.packagedForm.name=this.value"/></label>
+                <div class="grid-2">
+                  <label><div>Lượng bạn ăn (g / ml)</div><input class="field" type="number" value="${f.grams}" oninput="state.packagedForm.grams=Number(this.value)||100"/></label>
+                  <label><div>Kcal trên 100 g/ml</div><input class="field" type="number" value="${f.kcal100}" oninput="state.packagedForm.kcal100=Number(this.value)||0"/></label>
+                </div>
+                <button class="btn btn-ol" onclick="logPackagedFood()">Lưu theo nhãn sản phẩm (${vn(Math.round((f.kcal100 * f.grams) / 100))} kcal)</button>
+              </div>
+            ` : `
+              <div class="card" style="padding:16px;display:grid;gap:12px">
+                <div class="lab">CÔNG THỨC ĐÃ LƯU · CHIA PHẦN</div>
+                ${state.recipes.map((r) => `
+                  <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                    <div>
+                      <strong>${r.name}</strong>
+                      <div style="font-size:15px;color:var(--muted)">Chia ${r.servings} phần · Mỗi phần ${vn(Math.round(r.totalKcal / r.servings))} kcal</div>
+                    </div>
+                    <button class="btn btn-ol" style="min-height:36px" onclick="logRecipeServing('${r.id}')">+ Ghi 1 phần</button>
+                  </div>
+                `).join('')}
+              </div>
+            `}
           </div>
         `;
       } else if (state.tab === 'history') {
         const hist = [
-          { d: 'HÔM NAY · 26/12', k: eatenKcal, n: state.meals.length },
-          { d: 'THỨ SÁU · 25/12', k: 1790, n: 3 },
-          { d: 'THỨ NĂM · 24/12', k: 1615, n: 3 },
-          { d: 'THỨ TƯ · 23/12', k: 2080, n: 4 }
+          { d: '26/12', label: 'HÔM NAY · 26/12', k: eatenKcal, n: state.meals.length, status: eatenKcal <= tgt.kcal ? 'within' : 'over' },
+          { d: '25/12', label: 'THỨ SÁU · 25/12', k: 1790, n: 3, status: 'within' },
+          { d: '24/12', label: 'THỨ NĂM · 24/12', k: 1615, n: 3, status: 'within' },
+          { d: '23/12', label: 'THỨ TƯ · 23/12', k: 2080, n: 4, status: 'over' }
         ];
+        const calDays = Array.from({ length: 28 }, (_, i) => {
+          const day = i + 1;
+          const st = day === 26 || day === 25 || day === 24 || day === 20 || day === 18 ? 'within' : day === 23 || day === 21 ? 'over' : '';
+          return { day, st };
+        });
         content = `
-          <div style="max-width:540px;margin:0 auto;display:grid;gap:12px">
-            <div class="lab">NHẬT KÝ THEO NGÀY</div>
+          <div style="max-width:680px;margin:0 auto;display:grid;gap:12px">
+            <div class="lab">NHẬT KÝ THEO NGÀY &amp; LỊCH THÁNG 12</div>
             <h1 style="font-size:28px;font-weight:600">Lịch sử bữa ăn</h1>
+            <div class="chiprow">
+              ${[['today', 'Hôm nay'], ['7days', '7 ngày'], ['30days', '30 ngày']].map(([k, lbl]) => `
+                <button class="chip ${state.historyFilter === k ? 'chip-on' : ''}" onclick="state.historyFilter='${k}';render()">${lbl}</button>
+              `).join('')}
+            </div>
+
+            <div class="card" style="padding:16px;display:grid;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="lab">LỊCH THÁNG 12/2026</span>
+                <span style="font-size:13px;color:var(--muted)">Xanh = đạt mục tiêu · Vàng = vượt ngưỡng</span>
+              </div>
+              <div class="cal-grid">
+                ${DAYS7.map((d) => `<div class="lab" style="text-align:center">${d}</div>`).join('')}
+                ${calDays.map((c) => `
+                  <button class="cal-cell ${c.st}" onclick="showToast('Ngày ${c.day}/12: ${c.st === 'within' ? 'Trong mục tiêu' : c.st === 'over' ? 'Vượt mục tiêu' : 'Chưa ghi dữ liệu'}')">
+                    <strong class="tabular">${c.day}</strong>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
             <div style="display:grid;gap:8px">
-              ${hist.map((h) => `
+              ${(state.historyFilter === 'today' ? hist.slice(0, 1) : hist).map((h) => `
                 <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
                   <div>
-                    <div class="lab">${h.d}</div>
-                    <div style="font-size:17px;font-weight:500;margin-top:4px">${h.n} bữa đã lưu · TPVN 2007</div>
+                    <div class="lab">${h.label}</div>
+                    <div style="font-size:15px;font-weight:500;margin-top:4px">${h.n} bữa · Đốt ~${vn(tgt.tdee)} kcal (PAL ${fmt1(tgt.pal)})</div>
                   </div>
-                  <div class="tabular" style="font-size:20px;font-weight:600;color:var(--olive)">${vn(h.k)} kcal</div>
+                  <div style="text-align:right">
+                    <div class="tabular" style="font-size:20px;font-weight:600;color:var(--olive)">${vn(h.k)} kcal</div>
+                    <div style="font-size:13px;color:var(--muted)">${h.k <= tgt.kcal ? 'Đạt mục tiêu' : 'Vượt ' + vn(h.k - tgt.kcal) + ' kcal'}</div>
+                  </div>
                 </div>
               `).join('')}
             </div>
@@ -1124,35 +1524,45 @@
         `;
       } else if (state.tab === 'insights') {
         const key = state.selectedNutrient;
-        const n = NUTS[key];
-        const maxV = Math.max(...n.week, n.goal) * 1.15;
-        const goalPct = Math.round((n.goal / maxV) * 130);
-        const latest = n.week[n.week.length - 1];
-        const overPct = latest > n.goal ? Math.round(((latest - n.goal) / n.goal) * 100) : 0;
+        const base = NUTS_BASE[key];
+        const liveToday = key === 'kcal' ? eatenKcal : key === 'prot' ? eatenProt : key === 'carb' ? eatenCarb : key === 'fat' ? eatenFat : eatenNa;
+        const goal = tgt[key];
+        const weekData = [...base.week.slice(0, 6), liveToday];
+        const maxV = Math.max(...weekData, goal) * 1.15;
+        const goalPct = Math.round((goal / maxV) * 130);
+        const overPct = liveToday > goal ? Math.round(((liveToday - goal) / goal) * 100) : 0;
+
         content = `
-          <div style="max-width:620px;margin:0 auto;display:grid;gap:12px">
-            <div class="lab">TỔNG HỢP 7 NGÀY · BẢNG TPVN 2007</div>
-            <h1 style="font-size:28px;font-weight:600">Dinh dưỡng tuần này</h1>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              ${Object.entries(NUTS).map(([k, val]) => `
+          <div style="max-width:720px;margin:0 auto;display:grid;gap:16px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+              <div>
+                <div class="lab">TỔNG HỢP 7 NGÀY · ${FOOD_TABLES[state.foodTable]}</div>
+                <h1 style="font-size:28px;font-weight:600">Dinh dưỡng tuần này</h1>
+              </div>
+              <button class="btn btn-gh" onclick="openSubPage('report')">Báo cáo tuần / In</button>
+            </div>
+
+            <div class="chiprow">
+              ${Object.entries(NUTS_BASE).map(([k, val]) => `
                 <button class="chip ${k === key ? 'chip-on' : ''}" onclick="state.selectedNutrient='${k}';render()">${val.label}</button>
               `).join('')}
             </div>
+
             <div class="card" style="padding:16px">
               <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
                 <div>
-                  <h2 style="font-size:20px;font-weight:600">${n.label} (${n.unit})</h2>
-                  <div style="font-size:15px;color:var(--muted)">Mục tiêu: ${vn(n.goal)} ${n.unit}/ngày ${overPct > 0 ? `· hôm nay vượt ${overPct}%` : ''}</div>
+                  <h2 style="font-size:20px;font-weight:600">${base.label} (${base.unit})</h2>
+                  <div style="font-size:15px;color:var(--muted)">Mục tiêu: ${vn(goal)} ${base.unit}/ngày ${overPct > 0 ? `· hôm nay vượt ${overPct}%` : ''}</div>
                 </div>
                 <span class="lab">ĐƯỜNG NÉT ĐỨT = NGƯỠNG MỤC TIÊU</span>
               </div>
               <div style="position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:170px;margin-top:16px;border-bottom:1px solid var(--line);padding-bottom:8px">
                 <div style="position:absolute;left:0;right:0;bottom:${goalPct + 8}px;border-top:1px dashed var(--ink);opacity:0.65;pointer-events:none"></div>
-                ${n.week.map((v) => {
+                ${weekData.map((v) => {
                   const h = Math.round((v / maxV) * 130);
                   return `
                     <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
-                      <span class="mono tabular" style="font-size:13px;color:var(--muted)">${n.unit === 'mg' && v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v}</span>
+                      <span class="mono tabular" style="font-size:13px;color:var(--muted)">${base.unit === 'mg' && v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v}</span>
                       <div style="width:100%;max-width:32px;height:${h}px;border-radius:8px 8px 0 0;background:var(--olive)"></div>
                     </div>
                   `;
@@ -1161,42 +1571,116 @@
               <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;margin-top:8px">
                 ${DAYS7.map((d) => `<span class="lab">${d}</span>`).join('')}
               </div>
-              <div style="font-size:15px;color:var(--muted);margin-top:12px">${n.note}</div>
+              <div style="font-size:15px;color:var(--muted);margin-top:12px">${base.note}</div>
+            </div>
+
+            <div class="card" style="padding:16px;display:grid;gap:8px">
+              <div class="lab">CHẤT BÉO BÃO HOÀ, ĐƯỜNG &amp; VI CHẤT (VN RDA 2007)</div>
+              ${MICRO_TABLE.map((row) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px dashed var(--line);gap:8px">
+                  <div>
+                    <strong>${row.label}</strong>
+                    <div style="font-size:13px;color:var(--muted)">Khuyến nghị: ${row.target}/ngày</div>
+                  </div>
+                  ${row.pct === null
+                    ? `<span class="src-tag src-uoc">${row.val}</span>`
+                    : `<div style="text-align:right"><strong class="tabular">${row.val}</strong><div style="font-size:13px;color:var(--olive)">${row.pct}% nhu cầu</div></div>`
+                  }
+                </div>
+              `).join('')}
             </div>
           </div>
         `;
       } else if (state.tab === 'profile') {
+        const p = state.profile;
         content = `
-          <div style="max-width:560px;margin:0 auto;display:grid;gap:12px">
-            <div class="lab">TÀI KHOẢN &amp; LUẬT 91/2025/QH15</div>
-            <h1 style="font-size:28px;font-weight:600">Hồ sơ &amp; Quyền riêng tư</h1>
+          <div style="max-width:620px;margin:0 auto;display:grid;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px">
+              <div>
+                <div class="lab">TÀI KHOẢN &amp; LUẬT 91/2025/QH15</div>
+                <h1 style="font-size:28px;font-weight:600">Hồ sơ &amp; Quyền riêng tư</h1>
+              </div>
+              <button class="btn btn-gh" onclick="state.tourStep=0;openSubPage('onboarding')">Mở lại Onboarding</button>
+            </div>
+
             <div class="card" style="padding:16px;display:grid;gap:12px">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
                 <div>
-                  <div style="font-weight:600">Chia sẻ với ThS. Lan (Chuyên gia)</div>
-                  <div style="font-size:15px;color:var(--muted)">Chỉ đọc nhật ký bữa ăn; có thể ngừng bất kỳ lúc nào.</div>
+                  <div class="lab">CƠ THỂ &amp; MỤC TIÊU NĂNG LƯỢNG</div>
+                  <h2 style="font-size:20px;font-weight:600">${p.name} · ${p.age} tuổi · ${p.heightCm} cm · ${fmt1(p.weightKg)} kg</h2>
+                  <div style="font-size:15px;color:var(--muted)">BMR ${vn(tgt.bmr)} kcal · PAL ${fmt1(tgt.pal)} · Mục tiêu: ${vn(tgt.kcal)} kcal (${tgt.fromExpert ? 'theo ' + state.expertTarget.nutritionist : 'Henry 2005'})</div>
                 </div>
-                <button class="switch-pill ${state.sharePro ? 'on' : ''}" onclick="state.sharePro=!state.sharePro;render();showToast(state.sharePro?'Đã bật chia sẻ cho ThS. Lan':'Đã thu hồi quyền xem ngay lập tức')" aria-label="Chia sẻ với chuyên gia"></button>
+              </div>
+              <div class="grid-2">
+                <label><div style="font-size:13px;color:var(--muted)">Cân nặng hiện tại (kg)</div><input class="field" type="number" step="0.1" value="${p.weightKg}" oninput="state.profile.weightKg=Number(this.value)||60;render()"/></label>
+                <label><div style="font-size:13px;color:var(--muted)">Mục tiêu cân nặng (kg)</div><input class="field" type="number" step="0.1" value="${p.goalKg}" oninput="state.profile.goalKg=Number(this.value)||57;render()"/></label>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                ${Object.entries(ACT_LABEL).map(([k, lbl]) => `
+                  <button class="chip ${p.activity === k ? 'chip-on' : ''}" onclick="state.profile.activity='${k}';render()">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="card" style="padding:16px;display:grid;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+                <div class="lab">SỐ ĐO CƠ THỂ &amp; INBODY (READ-INBODY AI)</div>
+                <button class="chip chip-on" onclick="state.inBodyHistory.unshift({date:'28/12/2026',weight:state.profile.weightKg,fatPct:26.1,smm:24.7,source:'Ảnh InBody (AI mới quét)'});render();showToast('Đã đọc &amp; lưu phiếu InBody mới nhất!')">Quét ảnh InBody</button>
+              </div>
+              ${state.inBodyHistory.map((ib) => `
+                <div style="padding:8px 0;border-top:1px dashed var(--line);font-size:15px">
+                  <strong>${ib.date}</strong> · Mỡ <strong>${fmt1(ib.fatPct)}%</strong> · Cơ xương <strong>${fmt1(ib.smm)} kg</strong> · ${fmt1(ib.weight)} kg <span class="lab">(${ib.source})</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="card" style="padding:16px;display:grid;gap:12px">
+              <div class="lab">CHIA SẺ DỮ LIỆU &amp; MỨC HIỂU BIẾT</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                <div><strong>Chia sẻ với ThS. Lan (Chuyên gia)</strong><div style="font-size:15px;color:var(--muted)">Đọc nhật ký bữa ăn &amp; đặt mục tiêu kcal/đạm.</div></div>
+                <button class="switch-pill ${state.sharePro ? 'on' : ''}" onclick="state.sharePro=!state.sharePro;render();showToast(state.sharePro?'Đã bật chia sẻ cho ThS. Lan':'Đã thu hồi quyền xem của ThS. Lan')" aria-label="Chia sẻ chuyên gia"></button>
               </div>
               <div class="dash"></div>
               <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-                <div>
-                  <div style="font-weight:600">Giao diện Darkroom (Phòng tối)</div>
-                  <div style="font-size:15px;color:var(--muted)">Nền đen ấm #141210, chữ kem #EFE8DA.</div>
-                </div>
+                <div><strong>Chia sẻ với PT Huy (Huấn luyện viên)</strong><div style="font-size:15px;color:var(--muted)">Chỉ xem cân nặng, InBody &amp; buổi tập — không xem bữa ăn.</div></div>
+                <button class="switch-pill ${state.sharePt ? 'on' : ''}" onclick="state.sharePt=!state.sharePt;render();showToast(state.sharePt?'Đã bật chia sẻ cho PT Huy':'Đã thu hồi quyền xem của PT Huy')" aria-label="Chia sẻ PT"></button>
+              </div>
+              <div class="dash"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                <div><strong>Thú cưng đồng hành (${state.petKind})</strong><div style="font-size:15px;color:var(--muted)">Hiện trên màn hình Hôm nay khi ghi bữa.</div></div>
+                <button class="switch-pill ${state.petEnabled ? 'on' : ''}" onclick="state.petEnabled=!state.petEnabled;render()" aria-label="Bật thú cưng"></button>
+              </div>
+              <div class="dash"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                <div><strong>Giao diện Darkroom (Phòng tối)</strong><div style="font-size:15px;color:var(--muted)">Nền đen ấm #141210, chữ kem #EFE8DA.</div></div>
                 <button class="switch-pill ${state.theme === 'dark' ? 'on' : ''}" onclick="toggleTheme()" aria-label="Bật giao diện tối"></button>
+              </div>
+              <div class="dash"></div>
+              <div>
+                <div class="lab" style="margin-bottom:8px">MỨC HIỂU BIẾT &amp; BẢNG DỮ LIỆU</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+                  ${[['beginner', 'Mới bắt đầu'], ['familiar', 'Quen rồi'], ['expert', 'Chuyên sâu']].map(([k, lbl]) => `
+                    <button class="chip ${state.knowledgeLevel === k ? 'chip-on' : ''}" onclick="state.knowledgeLevel='${k}';render()">${lbl}</button>
+                  `).join('')}
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  ${[['vn', 'VN FCT 2007'], ['uk', 'UK CoFID'], ['usda', 'USDA']].map(([k, lbl]) => `
+                    <button class="chip ${state.foodTable === k ? 'chip-on' : ''}" onclick="state.foodTable='${k}';render()">${lbl}</button>
+                  `).join('')}
+                </div>
               </div>
             </div>
 
             <div class="card" style="padding:16px;display:grid;gap:8px">
               <div class="lab">QUYỀN DỮ LIỆU CÁ NHÂN</div>
-              <button class="btn btn-gh" style="justify-content:flex-start" onclick="showToast('Đang xuất dữ liệu cá nhân (JSON)...')">Tải dữ liệu của tôi</button>
-              <button class="btn btn-gh" style="justify-content:flex-start" onclick="showToast('Đã mở form Báo lỗi')">Báo lỗi hoặc góp ý</button>
+              <button class="btn btn-gh" style="justify-content:flex-start" onclick="showToast('Đang tải file JSON dữ liệu cá nhân...')">Tải dữ liệu của tôi (JSON)</button>
+              <button class="btn btn-gh" style="justify-content:flex-start" onclick="showToast('Đã mở chính sách quyền riêng tư &amp; đồng ý xử lý dữ liệu')">Chính sách quyền riêng tư</button>
+              <button class="btn btn-gh" style="justify-content:flex-start" onclick="showToast('Đã gửi báo lỗi tới nhóm Well Actually')">Báo lỗi hoặc góp ý</button>
             </div>
 
             <div class="danger-box">
               <div class="lab" style="color:var(--danger)">HÀNH ĐỘNG KHÔNG THỂ HOÀN TÁC</div>
-              <div style="font-size:15px;margin:4px 0 12px">Xoá toàn bộ bữa ăn, ảnh món và rút lại mọi đồng ý xử lý dữ liệu sức khoẻ.</div>
+              <div style="font-size:15px;margin:4px 0 12px">Xoá toàn bộ bữa ăn, ảnh món, chỉ số InBody và rút lại mọi đồng ý xử lý dữ liệu sức khoẻ.</div>
               <button class="btn btn-danger" style="width:100%" onclick="showToast('Xác nhận xoá tài khoản (chế độ mô phỏng)')">Xoá tài khoản</button>
             </div>
           </div>
@@ -1212,18 +1696,18 @@
           <button class="btn btn-cam" style="width:100%" onclick="startPhotoFlow()">${I.cam}<span>Chụp món</span></button>
           <div class="dash" style="margin:8px 0"></div>
           ${navItems.map((n) => `
-            <button onclick="setTab('${n.id}')" style="min-height:44px;padding:0 12px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:${state.tab === n.id ? 600 : 500};background:${state.tab === n.id ? 'var(--wash)' : 'transparent'};color:${state.tab === n.id ? 'var(--olive)' : 'var(--muted)'}">
+            <button onclick="setTab('${n.id}')" style="min-height:44px;padding:0 12px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:${state.tab === n.id && !state.subPage ? 600 : 500};background:${state.tab === n.id && !state.subPage ? 'var(--wash)' : 'transparent'};color:${state.tab === n.id && !state.subPage ? 'var(--olive)' : 'var(--muted)'}">
               ${n.icon}<span>${n.label}</span>
             </button>
           `).join('')}
-          <div style="margin-top:auto" class="lab">BẢNG TPVN 2007 · VIỆN DINH DƯỠNG</div>
+          <div style="margin-top:auto" class="lab">${FOOD_TABLES[state.foodTable]}</div>
         </aside>
 
         <main class="main-wrap">${content}</main>
 
         <nav class="tabs-bar" aria-label="Điều hướng chính">
           ${navItems.map((n) => `
-            <button class="tab-btn" aria-current="${state.tab === n.id ? 'page' : 'false'}" onclick="setTab('${n.id}')">
+            <button class="tab-btn" aria-current="${state.tab === n.id && !state.subPage ? 'page' : 'false'}" onclick="setTab('${n.id}')">
               ${n.icon}<span>${n.label}</span>
             </button>
           `).join('')}
@@ -1231,34 +1715,31 @@
       `;
     }
 
-    /* ======================== PRO / NUTRITIONIST VIEWS ======================== */
+    /* ========= Pro (Nutritionist) Portal ========= */
     function swapSafeDish(clientId) {
       const c = state.proClients.find((x) => x.id === clientId);
       if (!c || !c.safeSwap) return;
       c.menu = c.menu.map((item) => item.al === c.allergy ? { ...c.safeSwap, id: item.id } : item);
-      render();
-      showToast('Đã đổi sang món an toàn không chứa ' + c.allergy);
+      render(); showToast('Đã đổi sang món an toàn không chứa ' + c.allergy);
     }
 
     function sendMenuToClient(clientId) {
       const c = state.proClients.find((x) => x.id === clientId);
       const conflict = c?.menu.find((item) => c.allergy && item.al === c.allergy);
-      if (conflict) {
-        showToast('BỊ CHẶN: Thực đơn còn món gây dị ứng ' + c.allergy);
-        return;
-      }
+      if (conflict) { showToast('BỊ CHẶN: Thực đơn còn món gây dị ứng ' + c.allergy); return; }
       showToast('Đã gửi thực đơn cho ' + c.name + ' (đã kiểm tra dị ứng)');
     }
 
     function renderPro() {
       const client = state.proClients.find((x) => x.id === state.selectedClientId) || state.proClients[0];
+      const hidden = client.id === 'minh-anh' && !state.sharePro;
       const conflict = client.menu.find((item) => client.allergy && item.al === client.allergy);
       return `
-        <main class="main-wrap" style="max-width:960px">
+        <main class="main-wrap" style="max-width:1040px">
           <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:16px">
             <div>
-              <div class="lab">CỔNG CHUYÊN GIA DINH DƯỠNG</div>
-              <h1 style="font-size:28px;font-weight:600;margin-top:4px">Khách của tôi &amp; Kê thực đơn</h1>
+              <div class="lab">CỔNG CHUYÊN GIA DINH DƯỠNG · MÃ MỜI: WA-842K</div>
+              <h1 style="font-size:28px;font-weight:600;margin-top:4px">Khách của tôi, Mục tiêu &amp; Thực đơn mẫu</h1>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               ${state.proClients.map((c) => `
@@ -1267,66 +1748,144 @@
             </div>
           </div>
 
-          <div class="dash-grid">
-            <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0">
-              <div class="card" style="padding:16px">
-                <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
-                  <div>
-                    <h2 style="font-size:24px;font-weight:600">${client.name}</h2>
-                    <div style="font-size:15px;color:var(--muted);margin-top:4px">${client.note}</div>
+          ${hidden ? `
+            <div class="danger-box">
+              <div class="lab" style="color:var(--danger)">KHÁCH HÀNG ĐÃ NGỪNG CHIA SẺ (LUẬT 91/2025)</div>
+              <p style="margin-top:8px"><strong>${client.name}</strong> vừa tắt quyền chia sẻ trong tab Hồ sơ. Dữ liệu nhật ký bữa ăn được ẩn ngay lập tức.</p>
+            </div>
+          ` : `
+            <div class="dash-grid">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0">
+                <div class="card" style="padding:16px">
+                  <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;flex-wrap:wrap">
+                    <div>
+                      <h2 style="font-size:24px;font-weight:600">${client.name}</h2>
+                      <div style="font-size:15px;color:var(--muted);margin-top:4px">${client.note}</div>
+                    </div>
+                    ${client.allergy ? `<span class="src-tag" style="background:var(--danger);color:var(--dangerInk)">DỊ ỨNG: ${client.allergy}</span>` : `<span class="src-tag src-bang">KHÔNG GHI DỊ ỨNG</span>`}
                   </div>
-                  ${client.allergy ? `<span class="src-tag" style="background:var(--danger);color:var(--dangerInk)">DỊ ỨNG: ${client.allergy}</span>` : `<span class="src-tag src-bang">KHÔNG GHI DỊ ỨNG</span>`}
+                  <div class="dash" style="margin:12px 0"></div>
+                  <div class="grid-3">
+                    <div class="card" style="padding:12px"><div class="lab">TB/${state.proDaysRange} NGÀY</div><div class="tabular" style="font-weight:600">${vn(client.avgKcal)} kcal</div></div>
+                    <div class="card" style="padding:12px"><div class="lab">CHUỖI</div><div class="tabular" style="font-weight:600">${client.days}/7 ngày</div></div>
+                    <div class="card" style="padding:12px"><div class="lab">NATRI</div><div class="tabular" style="font-weight:600">${vn(client.lastNa)} mg</div></div>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                    ${[7, 14, 30].map((d) => `<button class="chip ${state.proDaysRange === d ? 'chip-on' : ''}" onclick="state.proDaysRange=${d};render()">${d} ngày</button>`).join('')}
+                    <button class="chip" onclick="showToast('Đã xuất CSV nhật ký '+('${client.name}')+' ('+state.proDaysRange+' ngày)')">Xuất CSV</button>
+                  </div>
                 </div>
-                <div class="dash" style="margin:12px 0"></div>
-                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-                  <div class="card" style="padding:12px"><div class="lab">TB/NGÀY</div><div class="tabular" style="font-weight:600">${vn(client.avgKcal)} kcal</div></div>
-                  <div class="card" style="padding:12px"><div class="lab">CHUỖI</div><div class="tabular" style="font-weight:600">${client.days}/7 ngày</div></div>
-                  <div class="card" style="padding:12px"><div class="lab">NATRI</div><div class="tabular" style="font-weight:600">${vn(client.lastNa)} mg</div></div>
+
+                <div class="card" style="padding:16px;display:grid;gap:12px">
+                  <div class="lab">ĐẶT MỤC TIÊU &amp; LỜI NHẮN CHO KHÁCH</div>
+                  <div class="grid-2">
+                    <label><div style="font-size:13px;color:var(--muted)">Kcal/ngày</div><input class="field" type="number" value="${state.expertTarget.kcal}" oninput="state.expertTarget.kcal=Number(this.value)||1850;render()"/></label>
+                    <label><div style="font-size:13px;color:var(--muted)">Đạm (g/ngày)</div><input class="field" type="number" value="${state.expertTarget.prot}" oninput="state.expertTarget.prot=Number(this.value)||90;render()"/></label>
+                  </div>
+                  <textarea class="field" rows="2" oninput="state.expertTarget.note=this.value">${state.expertTarget.note}</textarea>
+                  <button class="btn btn-ol" onclick="state.expertUnread=true;showToast('Đã gửi mục tiêu &amp; lời nhắn tới màn hình Hôm nay của khách!')">Cập nhật mục tiêu &amp; gửi lời nhắn</button>
+                </div>
+
+                <div class="card" style="padding:16px;display:grid;gap:8px">
+                  <div class="lab">THƯ VIỆN THỰC ĐƠN MẪU (/PRO/PLANS)</div>
+                  ${PRO_TEMPLATES.map((t) => `
+                    <div style="padding:8px 0;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                      <div><strong>${t.name}</strong><div style="font-size:13px;color:var(--muted)">${t.p}P / ${t.c}C / ${t.f}F</div></div>
+                      <button class="chip chip-on" onclick="showToast('Đã áp dụng mẫu thực đơn cho ${client.name}')">Dùng mẫu này</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div style="display:grid;gap:12px">
+                <div class="card" style="padding:16px;display:grid;gap:12px">
+                  <div class="lab">KÊ THỰC ĐƠN · ALLERGY HARD-BLOCK</div>
+                  ${client.menu.map((item) => {
+                    const bad = client.allergy && item.al === client.allergy;
+                    return `
+                      <div class="card" style="padding:12px;border-color:${bad ? 'var(--danger)' : 'var(--line)'}">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                          <div>
+                            <div class="lab" style="color:${bad ? 'var(--danger)' : 'var(--muted)'}">${item.slot}</div>
+                            <div style="font-weight:600;margin-top:4px">${item.dish}</div>
+                            <div style="font-size:15px;color:var(--muted)">${item.kcal} kcal · ${item.p}P / ${item.c}C / ${item.f}F</div>
+                          </div>
+                          ${bad ? `<span class="src-tag" style="background:var(--danger);color:var(--dangerInk)">TRÁI DỊ ỨNG: ${item.al}</span>` : `<span class="src-tag src-anh">An toàn</span>`}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+
+                  ${conflict ? `
+                    <div class="danger-box">
+                      <div class="lab" style="color:var(--danger)">CHẶN GỬI THỰC ĐƠN (DỊ ỨNG ${client.allergy})</div>
+                      <div style="font-size:15px;margin:4px 0 12px">Khách <strong>${client.name}</strong> dị ứng <strong>${client.allergy}</strong> — món <em>"${conflict.dish}"</em> bị chặn gửi tuyệt đối.</div>
+                      <button class="btn btn-danger" style="width:100%" onclick="swapSafeDish('${client.id}')">Đổi sang đậu phụ &amp; ức gà (1 chạm)</button>
+                    </div>
+                  ` : ''}
+
+                  <button class="btn btn-ol" style="width:100%" ${conflict ? 'disabled' : ''} onclick="sendMenuToClient('${client.id}')">
+                    ${conflict ? 'Nút gửi bị khoá vì xung đột dị ứng' : `Gửi thực đơn cho ${client.name}`}
+                  </button>
                 </div>
               </div>
             </div>
+          `}
+        </main>
+      `;
+    }
 
-            <div style="display:grid;gap:12px">
-              <div class="card" style="padding:16px;display:grid;gap:12px">
-                <div class="lab">KÊ THỰC ĐƠN · ALLERGY HARD-BLOCK</div>
-                ${client.menu.map((item) => {
-                  const bad = client.allergy && item.al === client.allergy;
-                  return `
-                    <div class="card" style="padding:12px;border-color:${bad ? 'var(--danger)' : 'var(--line)'}">
-                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                        <div>
-                          <div class="lab" style="color:${bad ? 'var(--danger)' : 'var(--muted)'}">${item.slot}</div>
-                          <div style="font-weight:600;margin-top:4px">${item.dish}</div>
-                          <div style="font-size:15px;color:var(--muted)">${item.kcal} kcal · ${item.p}P / ${item.c}C / ${item.f}F</div>
-                        </div>
-                        ${bad ? `<span class="src-tag" style="background:var(--danger);color:var(--dangerInk)">TRÁI DỊ ỨNG: ${item.al}</span>` : `<span class="src-tag src-anh">An toàn</span>`}
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-
-                ${conflict ? `
-                  <div class="danger-box">
-                    <div class="lab" style="color:var(--danger)">CHẶN GỬI THỰC ĐƠN (DỊ ỨNG ${client.allergy})</div>
-                    <div style="font-size:15px;margin:4px 0 12px">
-                      Khách <strong>${client.name}</strong> dị ứng <strong>${client.allergy}</strong> — món <em>"${conflict.dish}"</em> bị chặn gửi tuyệt đối.
-                    </div>
-                    <button class="btn btn-danger" style="width:100%" onclick="swapSafeDish('${client.id}')">Đổi sang đậu phụ &amp; ức gà (1 chạm)</button>
-                  </div>
-                ` : ''}
-
-                <button class="btn btn-ol" style="width:100%" ${conflict ? 'disabled' : ''} onclick="sendMenuToClient('${client.id}')">
-                  ${conflict ? 'Nút gửi bị khoá vì xung đột dị ứng' : `Gửi thực đơn cho ${client.name}`}
-                </button>
-              </div>
+    /* ========= PT (Personal Trainer) Portal ========= */
+    function renderPt() {
+      const c = state.ptClients.find((x) => x.id === state.selectedTraineeId) || state.ptClients[0];
+      const hidden = c.id === 'minh-anh' && !state.sharePt;
+      return `
+        <main class="main-wrap" style="max-width:980px">
+          <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+            <div>
+              <div class="lab">CỔNG HUẤN LUYỆN VIÊN (PT) · MÃ MỜI: PT-391H</div>
+              <h1 style="font-size:28px;font-weight:600;margin-top:4px">Học viên, InBody &amp; Buổi tập</h1>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              ${state.ptClients.map((x) => `<button class="chip ${x.id === c.id ? 'chip-on' : ''}" onclick="state.selectedTraineeId='${x.id}';render()">${x.name}</button>`).join('')}
             </div>
           </div>
+
+          <div class="card" style="padding:12px 16px;background:var(--wash);border-color:var(--sage);margin-bottom:16px">
+            <div class="lab" style="color:var(--olive)">BIÊN GIỚI QUYỀN RIÊNG TƯ (/PT)</div>
+            <div style="font-size:15px">PT chỉ xem được <strong>Số đo cơ thể / InBody, Cân nặng &amp; Buổi tập</strong> — tuyệt đối không xem được bữa ăn hay ghi chú dinh dưỡng.</div>
+          </div>
+
+          ${hidden ? `
+            <div class="danger-box">
+              <div class="lab" style="color:var(--danger)">HỌC VIÊN ĐÃ NGỪNG CHIA SẺ</div>
+              <p style="margin-top:8px"><strong>${c.name}</strong> vừa tắt chia sẻ cho PT trong Hồ sơ.</p>
+            </div>
+          ` : `
+            <div class="dash-grid">
+              <div class="card" style="padding:16px;display:grid;gap:12px">
+                <h2 style="font-size:24px;font-weight:600">${c.name}</h2>
+                <div style="font-size:15px;color:var(--muted)">${c.facts} · ${c.goal}</div>
+                <div class="dash"></div>
+                <div class="lab">SỐ ĐO CƠ THỂ &amp; INBODY MỚI NHẤT</div>
+                <div style="font-size:15px">${c.inbody}</div>
+              </div>
+              <div class="card" style="padding:16px;display:grid;gap:12px">
+                <div class="lab">BUỔI TẬP GẦN ĐÂY (${c.workouts30} BUỔI / 30 NGÀY)</div>
+                ${c.sessions.map((s) => `<div class="card" style="padding:12px;font-size:15px">${s}</div>`).join('')}
+                <button class="btn btn-ol" onclick="showToast('Đã gửi lượt cổ vũ 💪 cho ${c.name}')">Gửi cổ vũ buổi tập 💪</button>
+              </div>
+            </div>
+          `}
         </main>
       `;
     }
 
     function render() {
-      document.getElementById('app').innerHTML = state.role === 'user' ? renderConsumer() : renderPro();
+      const app = document.getElementById('app');
+      if (state.role === 'user') app.innerHTML = renderConsumer();
+      else if (state.role === 'pro') app.innerHTML = renderPro();
+      else app.innerHTML = renderPt();
     }
 
     render();
