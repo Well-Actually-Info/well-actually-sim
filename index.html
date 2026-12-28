@@ -366,6 +366,7 @@
       petEnabled: true,
       petKind: 'Măng Non',
       selectedNutrient: 'prot',
+      allNutrientsOpen: null,
       weekOffset: 0,
       historyFilter: '7days',
       selectedClientId: 'minh-anh',
@@ -495,14 +496,62 @@
       na: { label: 'Natri', unit: 'mg', week: [2150, 2490, 1890, 2810, 2240, 1960, 0], note: 'Khuyến nghị Viện Dinh dưỡng < 2.000 mg/ngày; phần cao đến từ nước dùng và nước chấm.' }
     };
 
-    const MICRO_TABLE = [
-      { key: 'sfa', label: 'Chất béo bão hoà', val: '15,0 g', target: '< 20 g', pct: 75, group: 'fat_sugar' },
-      { key: 'sugar', label: 'Đường tự do', val: '10,0 g', target: '< 25 g', pct: 40, group: 'fat_sugar' },
-      { key: 'fiber', label: 'Chất xơ', val: '14,2 g', target: '22 g', pct: 65, group: 'micro' },
-      { key: 'ca', label: 'Canxi', val: '518 mg', target: '800 mg', pct: 65, group: 'micro' },
-      { key: 'fe', label: 'Sắt', val: '5,7 mg', target: '18 mg', pct: 32, group: 'micro' },
-      { key: 'vitd', label: 'Vitamin D', val: 'CHƯA ĐỦ DỮ LIỆU', target: '15 µg', pct: null, group: 'micro' },
-      { key: 'zn', label: 'Kẽm', val: 'CHƯA ĐỦ DỮ LIỆU', target: '8 mg', pct: null, group: 'micro' }
+    const RDA_FULL = [
+      { key: 'fiber', label: 'Chất xơ', val: 14.2, supp: 0, unit: 'g', target: 22, targetLbl: '22 g', partial: false },
+      { key: 'ca', label: 'Canxi', val: 518, supp: 0, unit: 'mg', target: 800, targetLbl: '800 mg', partial: true },
+      { key: 'fe', label: 'Sắt', val: 6.4, supp: 0, unit: 'mg', target: 18, targetLbl: '18 mg', partial: false },
+      { key: 'zn', label: 'Kẽm', val: 7.8, supp: 0, unit: 'mg', target: 10, targetLbl: '10 mg', partial: true },
+      { key: 'mg', label: 'Magie', val: 215, supp: 0, unit: 'mg', target: 260, targetLbl: '260 mg', partial: true },
+      { key: 'p', label: 'Phospho', val: 940, supp: 0, unit: 'mg', target: 700, targetLbl: '700 mg', partial: false },
+      { key: 'k', label: 'Kali', val: 2180, supp: 0, unit: 'mg', target: 3500, targetLbl: '3.500 mg', partial: true },
+      { key: 'na', label: 'Natri', val: 2450, supp: 0, unit: 'mg', target: 2000, targetLbl: '< 2.000 mg', partial: false },
+      { key: 'vita', label: 'Vitamin A (RAE)', val: 480, supp: 0, unit: 'µg', target: 500, targetLbl: '500 µg', partial: false },
+      { key: 'vitc', label: 'Vitamin C', val: 68, supp: 0, unit: 'mg', target: 70, targetLbl: '70 mg', partial: false },
+      { key: 'vitb1', label: 'Vitamin B1 (Thiamin)', val: 0.95, supp: 0, unit: 'mg', target: 1.1, targetLbl: '1,1 mg', partial: false },
+      { key: 'vitb2', label: 'Vitamin B2 (Riboflavin)', val: 0.88, supp: 0, unit: 'mg', target: 1.1, targetLbl: '1,1 mg', partial: false },
+      { key: 'pp', label: 'Niacin (Vitamin PP)', val: 14.2, supp: 0, unit: 'mg', target: 14, targetLbl: '14 mg', partial: false },
+      { key: 'vite', label: 'Vitamin E', val: 7.4, supp: 0, unit: 'mg', target: 12, targetLbl: '12 mg', partial: true },
+      { key: 'folate', label: 'Folat', val: 210, supp: 0, unit: 'µg', target: 400, targetLbl: '400 µg', partial: true },
+      { key: 'b12', label: 'Vitamin B12', val: 3.1, supp: 0.8, unit: 'µg', target: 2.4, targetLbl: '2,4 µg', partial: true },
+      { key: 'vitd', label: 'Vitamin D', val: null, supp: 0, unit: 'µg', target: 15, targetLbl: '15 µg', partial: true },
+      { key: 'se', label: 'Selen', val: null, supp: 0, unit: 'µg', target: 55, targetLbl: '55 µg', partial: true },
+      { key: 'iod', label: 'Iốt', val: null, supp: 0, unit: 'µg', target: 150, targetLbl: '150 µg', partial: true }
+    ];
+
+    const ALL_CATALOG_GROUPS = [
+      { id: 'general', title: 'Thành phần chung', rows: [
+        ['Nước', '1.140 g', '3/3'], ['Chất xơ', '14,2 g', '3/3'], ['Tinh bột (starch)', '142 g', '3/3'],
+        ['Tro (khoáng tổng số)', '8,4 g', '3/3'], ['Cholesterol', '248 mg', '3/3'], ['Purin', '118 mg', '2/3']
+      ] },
+      { id: 'sugars', title: 'Các loại đường', rows: [
+        ['Đường tổng số', '11,4 g', '2/3'], ['Glucose', '3,8 g', '2/3'], ['Fructose', '2,4 g', '2/3'], ['Sucrose', '4,6 g', '2/3'], ['Lactose', '0,6 g', '1/3']
+      ] },
+      { id: 'fats', title: 'Acid béo & Omega', rows: [
+        ['Acid béo no (bão hòa)', '15,0 g', '3/3'], ['Acid béo không no một nối đôi (MUFA)', '16,4 g', '2/3'],
+        ['Acid béo không no nhiều nối đôi (PUFA)', '9,2 g', '2/3'], ['Acid béo trans', '0,3 g', '1/3'],
+        ['Tổng acid béo omega-3', '1,85 g', '2/3'], ['EPA (C20:5, omega-3)', '0,38 g', '1/3'], ['DHA (C22:6, omega-3)', '0,54 g', '1/3'],
+        ['Tổng acid béo omega-6', '7,3 g', '2/3'], ['Acid oleic (C18:1)', '14,8 g', '2/3'], ['Acid linoleic (C18:2)', '6,9 g', '2/3']
+      ] },
+      { id: 'minerals', title: 'Chất khoáng', rows: [
+        ['Canxi', '518 mg', '2/3'], ['Phospho', '940 mg', '3/3'], ['Magie', '215 mg', '2/3'], ['Kali', '2.180 mg', '2/3'],
+        ['Natri', '2.450 mg', '3/3'], ['Sắt', '6,4 mg', '3/3'], ['Kẽm', '7,8 mg', '2/3'], ['Đồng', '640 µg', '2/3'], ['Mangan', '1,9 mg', '2/3']
+      ] },
+      { id: 'vitamins', title: 'Vitamin', rows: [
+        ['Vitamin A (RAE)', '480 µg', '3/3'], ['Retinol', '295 µg', '3/3'], ['Vitamin E', '7,4 mg', '2/3'],
+        ['Vitamin K', '54 µg', '2/3'], ['Vitamin C', '68 mg', '3/3'], ['Vitamin B1 (thiamin)', '0,95 mg', '3/3'],
+        ['Vitamin B2 (riboflavin)', '0,88 mg', '3/3'], ['Niacin (vitamin PP)', '14,2 mg', '3/3'],
+        ['Vitamin B5 (acid pantothenic)', '4,1 mg', '2/3'], ['Vitamin B6', '1,35 mg', '2/3'], ['Folat', '210 µg', '2/3'], ['Vitamin B12', '3,1 µg', '2/3']
+      ] },
+      { id: 'carotenoids', title: 'Carotenoid', rows: [
+        ['Beta-caroten', '1.860 µg', '3/3'], ['Alpha-caroten', '185 µg', '2/3'], ['Lutein và zeaxanthin', '620 µg', '2/3'], ['Lycopen', '410 µg', '1/3']
+      ] },
+      { id: 'amino', title: 'Acid amin thiết yếu', rows: [
+        ['Lysin', '5.840 mg', '2/3'], ['Leucin', '6.920 mg', '2/3'], ['Isoleucin', '3.810 mg', '2/3'],
+        ['Valin', '4.260 mg', '2/3'], ['Methionin', '1.940 mg', '2/3'], ['Phenylalanin', '3.650 mg', '2/3'], ['Threonin', '3.480 mg', '2/3'], ['Tryptophan', '1.020 mg', '2/3']
+      ] },
+      { id: 'isoflavones', title: 'Isoflavon', rows: [
+        ['Isoflavon tổng số', '18,4 mg', '1/3'], ['Daidzein', '7,6 mg', '1/3'], ['Genistein', '9,5 mg', '1/3']
+      ] }
     ];
 
     /* ========= Math & Helpers (Henry 2005 × FAO PAL) ========= */
@@ -549,6 +598,135 @@
       const mealVal = state.meals.reduce((s, m) => s + (m[k] || 0), 0);
       if (k === 'kcal' || k === 'prot' || k === 'carb' || k === 'fat') return mealVal + Math.round(sumSupps(k));
       return mealVal;
+    }
+
+    function renderMacroSplitPanel(kcal, prot, carb, fat, suppProt, weightKg) {
+      const tot = Math.max(1, prot * 4 + carb * 4 + fat * 9);
+      const pPct = Math.round((prot * 400) / tot), cPct = Math.round((carb * 400) / tot), fPct = Math.max(0, 100 - pPct - cPct);
+      const gPerKg = weightKg ? fmt1(prot / weightKg) : '—';
+      return `
+        <div class="card" style="padding:16px;display:grid;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+            <span class="lab">TỶ LỆ ĐA LƯỢNG (MACRONUTRIENTS)</span>
+            <span class="tabular" style="font-size:15px;font-weight:600">${vn(kcal)} kcal · ${gPerKg} g đạm/kg</span>
+          </div>
+          <div style="height:12px;border-radius:999px;overflow:hidden;display:flex;background:var(--track)">
+            <div style="width:${pPct}%;background:var(--mProt)"></div>
+            <div style="width:${cPct}%;background:var(--mCarb)"></div>
+            <div style="width:${fPct}%;background:var(--mFat)"></div>
+          </div>
+          <div class="grid-3">
+            <div><span class="lab" style="color:var(--mProt)">ĐẠM</span><div class="tabular" style="font-weight:600">${vn(prot)} g (${pPct}%)</div>${suppProt > 0 ? `<div style="font-size:13px;color:var(--olive)">+${suppProt} g từ bổ sung</div>` : ''}</div>
+            <div><span class="lab" style="color:var(--mCarb)">TINH BỘT</span><div class="tabular" style="font-weight:600">${vn(carb)} g (${cPct}%)</div></div>
+            <div><span class="lab" style="color:var(--mFat)">CHẤT BÉO</span><div class="tabular" style="font-weight:600">${vn(fat)} g (${fPct}%)</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFatSugarPanel(kcal, mealsList) {
+      const sfa = mealsList.reduce((s, m) => s + (m.sfa || 4.5), 0);
+      const ufa = +(sfa * 1.45).toFixed(1);
+      const sugar = mealsList.reduce((s, m) => s + (m.sugar || 4.0), 0);
+      const freeSugar = +(sugar * 0.65).toFixed(1);
+      const safeK = Math.max(1, kcal);
+      const rows = [
+        { label: 'Chất béo bão hòa', val: fmt1(sfa) + ' g', pct: +((sfa * 900) / safeK).toFixed(1), limit: 10, limTxt: 'Dưới 10% năng lượng', note: 'Có dữ liệu 92% lượng chất béo.' },
+        { label: 'Chất béo không bão hòa', val: fmt1(ufa) + ' g', pct: +((ufa * 900) / safeK).toFixed(1), limit: null, limTxt: 'MUFA + PUFA', note: 'Nên dùng thay thế chất béo bão hòa.' },
+        { label: 'Đường tổng số', val: fmt1(sugar) + ' g', pct: +((sugar * 400) / safeK).toFixed(1), limit: null, limTxt: 'Bao gồm đường tự nhiên', note: 'Tính từ trái cây, sữa và đồ uống.' },
+        { label: 'Đường tự do (ước tính)', val: '~' + fmt1(freeSugar) + ' g', pct: +((freeSugar * 400) / safeK).toFixed(1), limit: 10, limTxt: 'Dưới 10% (tốt nhất < 5%)', note: 'Đường thêm vào, mật ong, nước ngọt.' }
+      ];
+      return `
+        <div class="card" style="padding:16px;display:grid;gap:12px">
+          <div>
+            <div class="lab">CHẤT BÉO VÀ ĐƯỜNG · GIỚI HẠN WHO</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Từ bảng thành phần thực phẩm, cho các món đã khớp với bảng.</div>
+          </div>
+          ${rows.map((r) => {
+            const stCls = r.limit == null ? 'src-anh' : (r.pct > r.limit ? 'src-uoc' : 'src-bang');
+            const stLbl = r.limit == null ? 'THEO DÕI' : (r.pct > r.limit ? 'CAO' : 'ĐẠT');
+            return `
+              <div style="padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:4px">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <strong>${r.label}</strong>
+                  <span class="src-tag ${stCls}">${stLbl}</span>
+                </div>
+                ${r.limit != null ? `<div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.round((r.pct / r.limit) * 100))}%;background:${r.pct > r.limit ? 'var(--amberInk)' : 'var(--olive)'}"></div></div>` : ''}
+                <div style="display:flex;justify-content:space-between;font-size:15px">
+                  <span class="tabular" style="font-weight:600">${r.val} · ${fmt1(r.pct)}% năng lượng</span>
+                  <span style="color:var(--muted)">${r.limTxt}</span>
+                </div>
+                <div style="font-size:13px;color:var(--muted)">${r.note}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderRdaMicrosPanel(liveNa, suppProt) {
+      return `
+        <div class="card" style="padding:16px;display:grid;gap:12px">
+          <div>
+            <div class="lab">VITAMIN VÀ KHOÁNG CHẤT · VN RDA 2007 (${RDA_FULL.length} CHẤT)</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">Từ ${FOOD_TABLES[state.foodTable]}; thiếu dữ liệu luôn ghi rõ thay vì 0.</div>
+          </div>
+          ${RDA_FULL.map((row) => {
+            const v = row.key === 'na' ? liveNa : row.val;
+            const noData = v === null;
+            const pct = noData ? 0 : Math.round((v / row.target) * 100);
+            const isOver = row.key === 'na' ? v > row.target : pct > 140;
+            const stCls = noData ? 'src-uoc' : isOver ? 'src-uoc' : pct >= 70 ? 'src-bang' : 'src-anh';
+            const stLbl = noData ? 'CHƯA ĐỦ DỮ LIỆU' : isOver ? 'CAO' : pct >= 70 ? 'ĐẠT' : 'THIẾU';
+            return `
+              <div style="padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:4px">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <strong>${row.label}</strong>
+                  <span class="src-tag ${stCls}">${stLbl}</span>
+                </div>
+                ${!noData ? `
+                  <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, pct)}%;background:${isOver ? 'var(--amberInk)' : 'var(--olive)'}"></div></div>
+                  <div style="display:flex;justify-content:space-between;font-size:15px">
+                    <span class="tabular" style="font-weight:600">${row.partial ? '≥ ' : ''}${v >= 100 ? vn(v) : fmt1(v)} ${row.unit} (${pct}%)</span>
+                    <span style="color:var(--muted)">Khuyến nghị ${row.targetLbl}</span>
+                  </div>
+                  ${row.supp > 0 && suppProt >= 0 ? `<div style="font-size:13px;color:var(--olive)">Trong đó từ thực phẩm bổ sung: +${fmt1(row.supp)} ${row.unit}</div>` : ''}
+                ` : `<div style="font-size:13px;color:var(--muted)">Khuyến nghị ${row.targetLbl} · Chưa có dòng khớp trong bảng hiện tại</div>`}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderAllNutrientsCatalog() {
+      const totalCount = ALL_CATALOG_GROUPS.reduce((s, g) => s + g.rows.length, 0);
+      const isOpen = state.allNutrientsOpen ?? (state.knowledgeLevel === 'expert');
+      return `
+        <div class="card" style="padding:16px;display:grid;gap:12px">
+          <button onclick="state.allNutrientsOpen=${!isOpen};render()" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;gap:12px">
+            <div>
+              <div style="font-size:17px;font-weight:600">Tất cả chất dinh dưỡng (${ALL_CATALOG_GROUPS.length} nhóm)</div>
+              <div style="font-size:15px;color:var(--muted)">${totalCount} chất có dữ liệu · Dấu ≥ là một số món thiếu dữ liệu</div>
+            </div>
+            <span class="chip chip-on" style="min-height:36px">${isOpen ? 'Thu gọn' : 'Mở đủ ' + totalCount + ' chất'}</span>
+          </button>
+          ${isOpen ? `
+            <div style="font-size:13px;color:var(--muted)">Nguồn số liệu: ${FOOD_TABLES[state.foodTable]} · Thực phẩm bổ sung</div>
+            ${ALL_CATALOG_GROUPS.map((g) => `
+              <div style="padding-top:12px;border-top:1px dashed var(--line);display:grid;gap:8px">
+                <div class="lab">${g.title} (${g.rows.length})</div>
+                ${g.rows.map(([name, val, cov]) => `
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:15px;gap:8px">
+                    <span>${name}</span>
+                    <span class="tabular"><strong>${cov !== '3/3' ? '≥ ' : ''}${val}</strong> <span style="font-size:13px;color:var(--muted)">(${cov} món)</span></span>
+                  </div>
+                `).join('')}
+              </div>
+            `).join('')}
+          ` : ''}
+        </div>
+      `;
     }
 
     let toastTimer = null;
@@ -737,6 +915,13 @@
               </div>
             </div>
           `).join('')}
+        </div>
+        <div class="dash" style="margin:12px 0"></div>
+        <div class="grid-2" style="margin-bottom:12px">
+          <div class="card" style="padding:12px"><div class="lab">CHẤT BÉO BÃO HÒA</div><strong class="tabular">${fmt1(m.sfa || 4.8)} g</strong></div>
+          <div class="card" style="padding:12px"><div class="lab">CHẤT BÉO KHÔNG BÃO HÒA</div><strong class="tabular">${fmt1((m.sfa || 4.8) * 1.45)} g</strong></div>
+          <div class="card" style="padding:12px"><div class="lab">ĐƯỜNG TỔNG SỐ</div><strong class="tabular">${fmt1(m.sugar || 4.0)} g</strong></div>
+          <div class="card" style="padding:12px"><div class="lab">ĐƯỜNG TỰ DO (ƯỚC TÍNH)</div><strong class="tabular">~${fmt1((m.sugar || 4.0) * 0.65)} g</strong></div>
         </div>
         <div style="display:flex;gap:8px;margin-top:16px">
           <button class="btn btn-gh" style="flex:1;color:var(--danger);border-color:var(--danger)" onclick="deleteSavedMeal('${m.id}')">Xoá bữa này</button>
@@ -1584,21 +1769,10 @@
               <div style="font-size:15px;color:var(--muted);margin-top:12px">${base.note}</div>
             </div>
 
-            <div class="card" style="padding:16px;display:grid;gap:8px">
-              <div class="lab">CHẤT BÉO BÃO HOÀ, ĐƯỜNG &amp; VI CHẤT (VN RDA 2007)</div>
-              ${MICRO_TABLE.map((row) => `
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px dashed var(--line);gap:8px">
-                  <div>
-                    <strong>${row.label}</strong>
-                    <div style="font-size:13px;color:var(--muted)">Khuyến nghị: ${row.target}/ngày</div>
-                  </div>
-                  ${row.pct === null
-                    ? `<span class="src-tag src-uoc">${row.val}</span>`
-                    : `<div style="text-align:right"><strong class="tabular">${row.val}</strong><div style="font-size:13px;color:var(--olive)">${row.pct}% nhu cầu</div></div>`
-                  }
-                </div>
-              `).join('')}
-            </div>
+            ${renderMacroSplitPanel(eatenKcal, eatenProt, eatenCarb, eatenFat, sumSupps('prot'), state.profile.weightKg)}
+            ${renderFatSugarPanel(eatenKcal, state.meals)}
+            ${renderRdaMicrosPanel(eatenNa, sumSupps('prot'))}
+            ${renderAllNutrientsCatalog()}
           </div>
         `;
       } else if (state.tab === 'profile') {
@@ -1775,6 +1949,10 @@
             </div>
           `).join('')}
         </div>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="card" style="padding:12px"><div class="lab">CHẤT BÉO BÃO HÒA</div><strong class="tabular">${fmt1(m.sfa || 4.8)} g</strong></div>
+          <div class="card" style="padding:12px"><div class="lab">ĐƯỜNG TỰ DO (ƯỚC TÍNH)</div><strong class="tabular">~${fmt1((m.sugar || 4.0) * 0.65)} g</strong></div>
+        </div>
       `);
     }
 
@@ -1897,6 +2075,11 @@
                     ${conflict ? 'Nút gửi bị khoá vì xung đột dị ứng' : `Gửi thực đơn cho ${client.name}`}
                   </button>
                 </div>
+
+                ${renderMacroSplitPanel(todayKcal, isMinhAnh ? sumMeals('prot') : 72, isMinhAnh ? sumMeals('carb') : 141, isMinhAnh ? sumMeals('fat') : 39, isMinhAnh ? sumSupps('prot') : 0, isMinhAnh ? state.profile.weightKg : 54)}
+                ${renderFatSugarPanel(todayKcal, loggedMeals)}
+                ${renderRdaMicrosPanel(todayNa, isMinhAnh ? sumSupps('prot') : 0)}
+                ${renderAllNutrientsCatalog()}
               </div>
             </div>
           `}
